@@ -16,7 +16,8 @@ export const DISTRICTS = {
 const AGE_LABEL = { adult: '성인', youth: '청소년(13~24세)', child: '어린이', senior: '만 65세 이상' };
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 
-const fitLevel = (s) => (s >= 75 ? { t: '잘 맞아요', c: 'good' } : s >= 55 ? { t: '괜찮아요', c: 'ok' } : { t: '덜 맞아요', c: 'low' });
+// fit 객체를 받는다. 근거가 없을 때는 '아직 몰라요'로 솔직하게 보여 준다.
+const fitLevel = (f) => (f.unknown ? { t: '맞는지 아직 몰라요', c: 'unknown' } : f.score >= 75 ? { t: '잘 맞아요', c: 'good' } : f.score >= 55 ? { t: '괜찮아요', c: 'ok' } : { t: '덜 맞아요', c: 'low' });
 
 export function header(user, route, who = null) {
   const w = COMPANIONS.find((c) => c.id === who);
@@ -146,6 +147,11 @@ function shelf(title, sub, items, cat, ctx, more) {
     <div class="cards">${items.slice(0, 3).map((i) => card(i, cat, ctx, { compact: true })).join('')}</div></section>`;
 }
 
+// 머문 시간: 숫자를 치게 하지 않고 고르게 한다(값은 대표 분으로 저장해 기존 표와 호환).
+const STAY = [[30, '30분 안쪽'], [60, '1시간쯤'], [120, '2시간쯤'], [180, '3시간 넘게']];
+const stayPick = (m) => (m == null ? null : m <= 45 ? 30 : m <= 90 ? 60 : m <= 150 ? 120 : 180);
+const stayLabel = (m) => STAY.find(([v]) => v === stayPick(m))?.[1] + ' 머묾';
+
 // ---------- 카드 ----------
 export function poster(item, cls = 'poster') {
   const url = safeUrl(item.poster_url);
@@ -159,7 +165,7 @@ export function card(item, cat, ctx, opt = {}) {
   const st = eventStatus(item, ctx.today);
   const bp = bestPrice(item, ctx.profile, ctx.date);
   const fit = ctx.companion ? companionFit(item, v, ctx.companion, ctx.statsById?.[item.id]) : null;
-  const lv = fit && fitLevel(fit.score);
+  const lv = fit && fitLevel(fit);
   const saved = ctx.saved?.includes(item.id);
   return `<article class="card${opt.compact ? ' compact' : ''}${opt.big ? ' big' : ''}">
     <a href="#/e/${esc(item.id)}" class="card-link" aria-label="${esc(item.title)} 자세히">
@@ -262,7 +268,7 @@ export function detail(item, cat, ctx, reviews, stats, me) {
         <p class="kicker"><span class="st st-${st.key}">${esc(st.label)}</span> · ${esc(item.category)}${item.organizer_type ? ` · ${esc(item.organizer_type)}` : ''}</p>
         <h1>${esc(item.title)}</h1>
         <p class="summary">${esc(item.summary ?? '')}</p>
-        ${myFit ? `<div class="my-fit fit-${fitLevel(myFit.score).c}">${companionArt(ctx.companion, '')}<p><b>${companionLabel(ctx.companion)} ${fitLevel(myFit.score).t}</b>${myFit.reasons.length ? `<span>${myFit.reasons.map(esc).join(', ')}</span>` : ''}${myFit.warnings.length ? `<span class="warn">${myFit.warnings.map(esc).join(', ')}</span>` : ''}</p></div>` : `<p class="my-fit none"><a href="#/who?next=${encodeURIComponent('#/e/' + item.id)}">누구랑 가는지 고르면</a> 맞는지 알려 드려요.</p>`}
+        ${myFit ? `<div class="my-fit fit-${fitLevel(myFit).c}">${companionArt(ctx.companion, '')}<p><b>${companionLabel(ctx.companion)} ${fitLevel(myFit).t}</b>${myFit.reasons.length ? `<span>${myFit.reasons.map(esc).join(', ')}</span>` : ''}${myFit.warnings.length ? `<span class="warn">${myFit.warnings.map(esc).join(', ')}</span>` : ''}</p></div>` : `<p class="my-fit none"><a href="#/who?next=${encodeURIComponent('#/e/' + item.id)}">누구랑 가는지 고르면</a> 맞는지 알려 드려요.</p>`}
         <div class="price-box">
           <p class="pb-label">내 혜택가</p>
           <p class="pb-price">${bp.applied.length ? `<s>${formatWon(bp.base)}</s> ` : ''}<b>${formatWon(bp.price)}</b></p>
@@ -288,7 +294,7 @@ export function detail(item, cat, ctx, reviews, stats, me) {
     </div>
 
     <section class="block"><h2>누구랑 가면 좋을까</h2>
-      <div class="fit-table">${fits.map(({ c, f }) => { const lv = fitLevel(f.score); return `<div class="fit-row"><span class="fit-who">${companionArt(c.id, c.label)}<b>${c.label}</b></span><span class="bar"><i style="width:${f.score}%"></i></span><span class="fit-${lv.c} fit-t">${lv.t}</span><span class="fit-why">${[...f.reasons, ...f.warnings].map(esc).join(' · ') || '정보가 더 필요해요'}</span></div>`; }).join('')}</div>
+      <div class="fit-table">${fits.map(({ c, f }) => { const lv = fitLevel(f); return `<div class="fit-row"><span class="fit-who">${companionArt(c.id, c.label)}<b>${c.label}</b></span><span class="bar"><i style="width:${f.unknown ? 0 : f.score}%"></i></span><span class="fit-${lv.c} fit-t">${lv.t}</span><span class="fit-why">${[...f.reasons, ...f.warnings].map(esc).join(' · ') || '편의시설·후기 정보를 모으는 중'}</span></div>`; }).join('')}</div>
       <p class="muted small">편집팀 추천, 시설의 편의 정보, 관람 연령, 다녀온 분들의 후기를 합쳐 계산해요. 후기가 쌓일수록 정확해져요.</p>
     </section>
 
@@ -336,7 +342,7 @@ export function ticket(item, cat, ctx) {
 function reviewItem(r) {
   return `<li class="review"><div class="rv-head"><b>${esc(r.nickname ?? '관람객')}</b><span class="rv-who">${esc(companionLabel(r.companion))}</span><span class="stars" aria-label="별점 ${r.rating}점">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span><span class="muted small">${esc((r.created_at ?? '').slice(0, 10))}</span></div>
     <p>${esc(r.body)}</p>
-    <p class="rv-tags">${r.crowd ? `<span class="am">${CROWD[r.crowd]}</span>` : ''}${r.stay_minutes ? `<span class="am">${r.stay_minutes}분 머묾</span>` : ''}${(r.tags ?? []).map((t) => `<span class="am">${esc(t)}</span>`).join('')}</p>
+    <p class="rv-tags">${r.crowd ? `<span class="am">${CROWD[r.crowd]}</span>` : ''}${r.stay_minutes ? `<span class="am">${stayLabel(r.stay_minutes)}</span>` : ''}${(r.tags ?? []).map((t) => `<span class="am">${esc(t)}</span>`).join('')}</p>
     ${r.is_mine ? '' : `<button class="link small" data-report="${esc(r.id)}">신고</button>`}</li>`;
 }
 
@@ -352,10 +358,10 @@ export function reviewForm(item, existing, errors = []) {
         ${COMPANIONS.map((c) => `<label class="pick-mini"><input type="radio" name="companion" value="${c.id}"${r.companion === c.id ? ' checked' : ''} required>${companionArt(c.id, '')}<span>${c.label}</span></label>`).join('')}
       </div></fieldset>
       <fieldset><legend>만족도 <span class="req">필수</span></legend><div class="star-row">
-        ${[5, 4, 3, 2, 1].map((n) => `<label class="ck"><input type="radio" name="rating" value="${n}"${r.rating === n ? ' checked' : ''} required>${'★'.repeat(n)}</label>`).join('')}
+        ${[5, 4, 3, 2, 1].map((n) => `<label class="ck"><input type="radio" name="rating" value="${n}"${r.rating === n ? ' checked' : ''} required><span aria-hidden="true">${'★'.repeat(n)}</span><span class="sr-only">${n}점</span></label>`).join('')}
       </div></fieldset>
       <fieldset><legend>붐빔 정도</legend>${Object.entries(CROWD).map(([k, l]) => `<label class="ck"><input type="radio" name="crowd" value="${k}"${r.crowd === +k ? ' checked' : ''}>${l}</label>`).join('')}</fieldset>
-      <label class="field">머문 시간(분)<input type="number" name="stay" min="10" max="600" step="10" value="${r.stay_minutes ?? ''}" inputmode="numeric"></label>
+      <fieldset><legend>얼마나 머물렀나요?</legend>${STAY.map(([m, l]) => `<label class="ck"><input type="radio" name="stay" value="${m}"${stayPick(r.stay_minutes) === m ? ' checked' : ''}>${l}</label>`).join('')}</fieldset>
       <fieldset><legend>어땠나요? (5개까지)</legend>${REVIEW_TAGS.map((t) => `<label class="ck"><input type="checkbox" name="tags" value="${esc(t)}"${(r.tags ?? []).includes(t) ? ' checked' : ''}>${esc(t)}</label>`).join('')}</fieldset>
       <label class="field">한 줄 후기 <span class="req">필수</span><textarea name="body" maxlength="300" rows="4" required placeholder="같이 간 사람 입장에서 좋았던 점, 아쉬웠던 점을 적어 주세요.">${esc(r.body ?? '')}</textarea></label>
       <p class="muted small">사진은 받지 않아요. 다른 사람의 개인정보는 적지 말아 주세요.</p>

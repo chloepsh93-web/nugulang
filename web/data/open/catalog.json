@@ -154,11 +154,11 @@
    "closed": "매주 월요일(공휴일이면 다음 날)",
    "amenities": {
     "wheelchair": null,
-    "stroller": null,
-    "nursing_room": null,
-    "parking": false,
+    "stroller": false,
+    "nursing_room": true,
+    "parking": null,
     "kids_zone": null,
-    "cafe": null,
+    "cafe": true,
     "locker": null
    },
    "source_url": "https://suma.suwon.go.kr/views/info.do"
@@ -291,10 +291,10 @@
    "hours": null,
    "closed": null,
    "amenities": {
-    "wheelchair": null,
+    "wheelchair": true,
     "stroller": null,
     "nursing_room": null,
-    "parking": null,
+    "parking": true,
     "kids_zone": null,
     "cafe": null,
     "locker": null
@@ -362,7 +362,7 @@
    "amenities": {
     "wheelchair": null,
     "stroller": null,
-    "nursing_room": null,
+    "nursing_room": true,
     "parking": null,
     "kids_zone": null,
     "cafe": null,
@@ -590,12 +590,12 @@
    "hours": "월·화·목·금·일 09:30–17:30, 수·토 09:30–21:00 (입장 마감 30분 전)",
    "closed": "1월 1일, 설날, 추석 / 3·6·9·12월 첫째 월요일 실내 전시실 휴관(2026-12-07)",
    "amenities": {
-    "wheelchair": null,
-    "stroller": null,
-    "nursing_room": null,
+    "wheelchair": true,
+    "stroller": true,
+    "nursing_room": true,
     "parking": null,
     "kids_zone": true,
-    "cafe": null,
+    "cafe": true,
     "locker": true
    },
    "source_url": "https://www.museum.go.kr/MUSEUM/contents/M0101000000.do"
@@ -636,7 +636,7 @@
    "hours": null,
    "closed": null,
    "amenities": {
-    "wheelchair": null,
+    "wheelchair": true,
     "stroller": null,
     "nursing_room": null,
     "parking": true,
@@ -729,12 +729,12 @@
    "closed": "매주 월요일, 1월 1일",
    "amenities": {
     "wheelchair": null,
-    "stroller": null,
-    "nursing_room": null,
-    "parking": null,
-    "kids_zone": null,
-    "cafe": null,
-    "locker": null
+    "stroller": true,
+    "nursing_room": true,
+    "parking": true,
+    "kids_zone": true,
+    "cafe": true,
+    "locker": true
    },
    "source_url": "https://news.seoul.go.kr/culture/?p=91"
   }

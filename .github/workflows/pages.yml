@@ -21,7 +21,7 @@ jobs:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
           CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
-          SITE_URL: ${{ vars.SITE_URL }}
+          SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
         run: node scripts/write-config.mjs
       - uses: actions/upload-pages-artifact@v3
         with: { path: web }

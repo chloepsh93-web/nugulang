@@ -112,6 +112,7 @@ async function render() {
   const [route = '', id] = parts;
   const ctx = ctxBase();
   const cat = state.cat;
+  let anchor = null;
   try {
     switch (route) {
       case '': {
@@ -137,7 +138,7 @@ async function render() {
         const reviews = await S.listReviews(id).catch(() => []);
         setTitle(it.title);
         shell('detail', V.detail(it, cat, { ...ctx, companion: COMPANION_IDS.includes(ctx.who) ? ctx.who : null }, reviews, state.stats[id], state.user));
-        if (q.get('focus') === 'reviews') document.getElementById('reviews')?.scrollIntoView();
+        if (q.get('focus') === 'reviews') anchor = 'reviews';
         break;
       }
       case 'review': {
@@ -159,7 +160,7 @@ async function render() {
       case 'me': {
         const mine = state.user ? await S.myReviews().catch(() => []) : [];
         setTitle('내 정보'); shell('me', V.me(state.user, ctx.profile, ctx.date, mine, cat, S.getPrefs(), ctx.visited));
-        if (q.get('edit') === 'benefit') document.getElementById('benefit')?.scrollIntoView();
+        if (q.get('edit') === 'benefit') anchor = 'benefit';
         break;
       }
       case 'org': setTitle('기관 담당자'); shell('', V.orgPage(state.user, await S.orgStatus().catch(() => ({ member: null, requests: [] })))); break;
@@ -175,6 +176,8 @@ async function render() {
   }
   const pathNow = parts.join('/');
   if (pathNow !== lastPath) { window.scrollTo(0, 0); document.getElementById('main')?.focus({ preventScroll: true }); }
+  // 맨 위로 올린 다음에 가야 할 자리(후기·혜택 조건)로 내려간다. 순서가 바뀌면 이동이 지워진다.
+  if (anchor) document.getElementById(anchor)?.scrollIntoView();
   lastPath = pathNow;
 }
 

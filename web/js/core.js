@@ -216,9 +216,12 @@ export function companionFit(item, venue, companion, stats = null) {
     const avg = stats.avg?.[companion];
     if (avg != null && n >= 2) score += Math.round((avg - 3.5) * 6);
     if (n >= 2) reasons.push(`후기 ${stats.total}건 중 ${n}건이 ${companionLabel(companion)}`);
+    else if (n === 1) reasons.push(`${companionLabel(companion)} 다녀온 후기 1건`);
     else if (share === 0 && stats.total >= 5) warnings.push(`${companionLabel(companion)} 후기는 아직 없어요`);
   }
-  return { score: Math.max(0, Math.min(100, score)), reasons: reasons.slice(0, 3), warnings };
+  // 근거가 하나도 없으면 점수가 낮아도 '덜 맞아요'라고 단정하지 않는다(정보 부족과 안 맞음은 다르다).
+  const unknown = !reasons.length && !warnings.length;
+  return { score: Math.max(0, Math.min(100, score)), reasons: reasons.slice(0, 3), warnings, unknown };
 }
 
 // ---------- 검색·필터·정렬 ----------

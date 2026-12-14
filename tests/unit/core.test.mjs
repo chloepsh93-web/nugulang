@@ -55,6 +55,14 @@ test('동행 적합도: 후기 통계가 반영됨', () => {
   assert.ok(withStats.score > base.score);
 });
 
+test('동행 적합도: 근거가 없으면 단정하지 않고 unknown', () => {
+  const none = C.companionFit(item(), venue(), 'parent');
+  assert.equal(none.unknown, true);
+  const one = C.companionFit(item(), venue(), 'parent', { total: 1, by: { parent: 1 }, avg: { parent: 4 }, rating: 4 });
+  assert.equal(one.unknown, false);
+  assert.ok(one.reasons.some((r) => r.includes('1건')));
+});
+
 test('필터·정렬', () => {
   const v = { 'v-1': venue(), 'v-2': venue({ id: 'v-2', region: '서울', district: '종로구' }) };
   const items = [
