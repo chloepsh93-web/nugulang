@@ -219,8 +219,10 @@ export function companionFit(item, venue, companion, stats = null) {
     else if (n === 1) reasons.push(`${companionLabel(companion)} 다녀온 후기 1건`);
     else if (share === 0 && stats.total >= 5) warnings.push(`${companionLabel(companion)} 후기는 아직 없어요`);
   }
-  // 근거가 하나도 없으면 점수가 낮아도 '덜 맞아요'라고 단정하지 않는다(정보 부족과 안 맞음은 다르다).
-  const unknown = !reasons.length && !warnings.length;
+  // '덜 맞아요'는 안 맞는 근거(경고)가 있거나 후기가 충분할 때만 말한다.
+  // 근거가 부족해서 점수가 낮은 것과 실제로 안 맞는 것은 다르다(좋은 후기 1건이 '덜 맞아요'가 되면 안 됨).
+  const enoughReviews = (stats?.total ?? 0) >= 3;
+  const unknown = !warnings.length && (!reasons.length || (score < 55 && !enoughReviews));
   return { score: Math.max(0, Math.min(100, score)), reasons: reasons.slice(0, 3), warnings, unknown };
 }
 

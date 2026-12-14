@@ -59,8 +59,14 @@ test('동행 적합도: 근거가 없으면 단정하지 않고 unknown', () => 
   const none = C.companionFit(item(), venue(), 'parent');
   assert.equal(none.unknown, true);
   const one = C.companionFit(item(), venue(), 'parent', { total: 1, by: { parent: 1 }, avg: { parent: 4 }, rating: 4 });
-  assert.equal(one.unknown, false);
+  // 좋은 후기 1건만으로 '덜 맞아요'가 되면 안 된다: 근거는 보여 주되 판정은 보류
+  assert.equal(one.unknown, true);
   assert.ok(one.reasons.some((r) => r.includes('1건')));
+  const picked = C.companionFit(item({ companions: ['parent'] }), venue(), 'parent');
+  assert.equal(picked.unknown, false);
+  const blocked = C.companionFit(item({ age_limit: '만 19세 이상' }), venue(), 'kids');
+  assert.equal(blocked.unknown, false);
+  assert.ok(blocked.score < 55);
 });
 
 test('필터·정렬', () => {
