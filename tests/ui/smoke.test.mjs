@@ -1,0 +1,137 @@
+// 브라우저 없이 jsdom으로 모든 화면을 체험판 모드에서 그려 본다.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+
+const require = createRequire(process.env.JSDOM_FROM ?? import.meta.url);
+const { JSDOM } = require('jsdom');
+const webRoot = new URL('../../web/', import.meta.url);
+const html = readFileSync(new URL('index.html', webRoot), 'utf8').replace(/<script[^>]*><\/script>/, '');
+const dom = new JSDOM(html, { url: 'https://example.github.io/nugulang/', pretendToBeVisual: true });
+const w = dom.window;
+for (const k of ['window', 'document', 'location', 'localStorage', 'history', 'HTMLElement', 'Node', 'FormData', 'CustomEvent', 'Event', 'navigator']) {
+  Object.defineProperty(globalThis, k, { value: w[k], configurable: true, writable: true });
+}
+globalThis.confirm = () => true;
+globalThis.prompt = () => '광고';
+w.scrollTo = () => {};
+w.HTMLElement.prototype.scrollIntoView = () => {};
+globalThis.fetch = async (url) => {
+  const u = new URL(url, 'https://example.github.io/nugulang/');
+  const body = readFileSync(new URL('.' + u.pathname.replace('/nugulang', ''), webRoot), 'utf8');
+  return { ok: true, json: async () => JSON.parse(body), text: async () => body };
+};
+const errors = [];
+const origErr = console.error;
+console.error = (...a) => { errors.push(a.join(' ')); };
+
+await import('../../web/js/app.js');
+const tick = () => new Promise((r) => setTimeout(r, 30));
+const go = async (h) => { w.location.hash = h; w.dispatchEvent(new w.HashChangeEvent('hashchange')); await tick(); await tick(); };
+const $ = (s) => w.document.querySelector(s);
+const $$ = (s) => [...w.document.querySelectorAll(s)];
+const text = () => w.document.getElementById('app').textContent;
+const submit = (f) => f.dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+await tick(); await tick();
+const cat = JSON.parse(readFileSync(new URL('data/catalog.json', webRoot)));
+const live = cat.items.filter((i) => !i.end_date || i.end_date >= '2026-12-14');
+
+test('홈: 히어로, 동행 5개, 선반', async () => {
+  await go('#/');
+  assert.match(text(), /오늘은\s*누구랑 볼까/);
+  assert.equal($$('.pick-card').length, 5);
+  assert.ok($$('.card').length >= 3);
+  assert.match(text(), /체험판/);
+});
+
+test('둘러보기: 동행별 추천 이유와 혜택가', async () => {
+  await go('#/explore?with=kids');
+  assert.match($('.page-title').textContent, /아이와/);
+  assert.ok($$('.card').length >= 10, '결과가 너무 적음');
+  assert.equal($$('.card .fit').length, $$('.card').length);
+  assert.equal($('[data-sort]').value, 'fit');
+});
+
+test('둘러보기: 필터가 URL로 동작', async () => {
+  await go('#/explore?region=인천&free=1');
+  const n = $$('.card').length;
+  assert.ok(n >= 1);
+  assert.ok($$('.card').every((c) => /인천/.test(c.textContent)));
+  assert.ok($$('.card .price b').every((b) => b.textContent === '무료'));
+  await go('#/explore?q=zzzz없는검색어');
+  assert.match(text(), /조건에 맞는 곳이 없어요/);
+});
+
+test('상세: 모든 항목이 오류 없이 그려짐', async () => {
+  for (const it of live) {
+    await go(`#/e/${it.id}`);
+    assert.equal($('.detail h1')?.textContent, it.title, it.id);
+    assert.equal($$('.fit-row').length, 5);
+  }
+});
+
+test('혜택 조건 저장 → 가격 반영', async () => {
+  await go('#/me');
+  const f = $('form[data-form=benefit]');
+  f.elements.age.value = 'senior';
+  submit(f);
+  await tick();
+  assert.equal(JSON.parse(w.localStorage.getItem('nugu.profile.v1')).age, 'senior');
+});
+
+test('로그인(체험판) → 후기 작성 → 통계 반영 → 삭제', async () => {
+  const id = live[0].id;
+  await go(`#/review/${id}`);
+  assert.match(w.location.hash, /login/);
+  $('[data-login=kakao]').click(); await tick(); await tick();
+  await go(`#/review/${id}`);
+  const f = $('form[data-form=review]');
+  assert.ok(f, '후기 폼이 없음');
+  f.querySelector('input[name=companion][value=parent]').checked = true;
+  f.querySelector('input[name=rating][value="5"]').checked = true;
+  f.querySelector('input[name=tags]').checked = true;
+  f.elements.body.value = '부모님이 해설을 좋아하셨어요';
+  submit(f);
+  await tick(); await tick();
+  await go(`#/e/${id}`);
+  assert.match(text(), /부모님이 해설을 좋아하셨어요/);
+  assert.match(text(), /1건/);
+  await go(`#/review/${id}`);
+  $('[data-del-review]').click(); await tick();
+  w.document.querySelector('.modal [data-m=yes]').click(); await tick(); await tick();
+  await go(`#/e/${id}`);
+  assert.doesNotMatch(text(), /부모님이 해설을 좋아하셨어요/);
+});
+
+test('잘못된 후기는 안내 메시지', async () => {
+  await go(`#/review/${live[1].id}`);
+  const f = $('form[data-form=review]');
+  f.elements.body.value = '짧';
+  submit(f);
+  await tick();
+  assert.ok($('.alert'), '오류 안내가 없음');
+});
+
+test('찜', async () => {
+  await go('#/explore');
+  $('.card [data-save]').click(); await tick();
+  await go('#/saved');
+  assert.equal($$('.card').length, 1);
+});
+
+test('정적 페이지와 없는 페이지', async () => {
+  const cases = [['#/about', /왜 만들었나요/], ['#/data', /CSV/], ['#/privacy', /위탁/], ['#/terms', /후기/], ['#/org', /기관/],
+    ['#/v/' + cat.venues[0].id, /./], ['#/nope', /찾는 페이지가 없어요/], ['#/e/none', /찾는 페이지가 없어요/]];
+  for (const [h, re] of cases) { await go(h); assert.match(text(), re, h); }
+});
+
+test('탈퇴(체험판)', async () => {
+  await go('#/me');
+  assert.ok(w.localStorage.getItem('nugu.demo.user.v1'), '로그인 상태가 아님');
+  $('[data-withdraw]').click(); await tick();
+  w.document.querySelector('.modal [data-m=yes]').click(); await tick(); await tick();
+  assert.equal(w.localStorage.getItem('nugu.demo.user.v1'), null);
+});
+
+test('콘솔 오류 없음', () => { console.error = origErr; assert.deepEqual(errors, []); });

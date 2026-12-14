@@ -1,0 +1,3263 @@
+{
+ "license": "출처(누구랑 볼까, 각 주최 기관) 표기 시 자유 이용",
+ "collected_at": "2026-12-14",
+ "venues": [
+  {
+   "id": "v-ggi-aramnuri",
+   "name": "고양아람누리",
+   "type": "culture_center",
+   "region": "경기",
+   "district": "고양시",
+   "address": "경기 고양시 일산동구 중앙로 1286",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://www.artgy.or.kr",
+   "hours": null,
+   "closed": null,
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": true,
+    "kids_zone": null,
+    "cafe": true,
+    "locker": null
+   },
+   "source_url": "https://ktriptips.com/eng/culture/1236860"
+  },
+  {
+   "id": "v-ggi-gcm",
+   "name": "경기도어린이박물관",
+   "type": "museum",
+   "region": "경기",
+   "district": "용인시",
+   "address": "경기 용인시 기흥구 상갈로 6",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://gcm.ggcf.kr",
+   "hours": "회차제 1회 10:00–13:30, 2회 14:00–17:30",
+   "closed": "매주 월요일(공휴일이면 다음 평일), 1월 1일, 설날, 추석",
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": true,
+    "parking": null,
+    "kids_zone": true,
+    "cafe": null,
+    "locker": null
+   },
+   "source_url": "https://gcm.ggcf.kr/boards/visit/articles/610"
+  },
+  {
+   "id": "v-ggi-gmoma",
+   "name": "경기도미술관",
+   "type": "art_museum",
+   "region": "경기",
+   "district": "안산시",
+   "address": "경기 안산시 단원구 동산로 268",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://gmoma.ggcf.kr",
+   "hours": "화–일 10:00–18:00 (입장 마감 1시간 전)",
+   "closed": "매주 월요일, 1월 1일, 추석 당일",
+   "amenities": {
+    "wheelchair": true,
+    "stroller": true,
+    "nursing_room": null,
+    "parking": true,
+    "kids_zone": null,
+    "cafe": true,
+    "locker": null
+   },
+   "source_url": "https://gmoma-eng.ggcf.kr/pages/tour guide"
+  },
+  {
+   "id": "v-ggi-mmca-gwacheon",
+   "name": "국립현대미술관 과천",
+   "type": "art_museum",
+   "region": "경기",
+   "district": "과천시",
+   "address": "경기 과천시 광명로 313",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://www.mmca.go.kr",
+   "hours": "화–일 10:00–18:00",
+   "closed": "매주 월요일, 1월 1일",
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": true,
+    "kids_zone": null,
+    "cafe": true,
+    "locker": null
+   },
+   "source_url": "https://mmca.go.kr/eng/visitingInfo/gwacheonInfo.do"
+  },
+  {
+   "id": "v-ggi-njp",
+   "name": "백남준아트센터",
+   "type": "art_museum",
+   "region": "경기",
+   "district": "용인시",
+   "address": "경기 용인시 기흥구 백남준로 10",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://njp.ggcf.kr",
+   "hours": "화–일 10:00–18:00 (입장 마감 17:00)",
+   "closed": "매주 월요일(공휴일이면 다음 평일), 1월 1일, 설날, 추석",
+   "amenities": {
+    "wheelchair": true,
+    "stroller": true,
+    "nursing_room": null,
+    "parking": true,
+    "kids_zone": null,
+    "cafe": null,
+    "locker": true
+   },
+   "source_url": "https://njpart.ggcf.kr/pages/information"
+  },
+  {
+   "id": "v-ggi-silhak",
+   "name": "실학박물관",
+   "type": "museum",
+   "region": "경기",
+   "district": "남양주시",
+   "address": "경기 남양주시 조안면 다산로747번길 16",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://silhak.ggcf.kr",
+   "hours": "화–일 10:00–18:00",
+   "closed": "매주 월요일(공휴일이면 다음 평일), 1월 1일, 설날, 추석",
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": null,
+    "kids_zone": null,
+    "cafe": null,
+    "locker": null
+   },
+   "source_url": "https://silhak.ggcf.kr/"
+  },
+  {
+   "id": "v-ggi-suma",
+   "name": "수원시립미술관",
+   "type": "art_museum",
+   "region": "경기",
+   "district": "수원시",
+   "address": "경기 수원시 팔달구 정조로 833",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://suma.suwon.go.kr",
+   "hours": "11–2월 10:00–18:00",
+   "closed": "매주 월요일(공휴일이면 다음 날)",
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": false,
+    "kids_zone": null,
+    "cafe": null,
+    "locker": null
+   },
+   "source_url": "https://suma.suwon.go.kr/views/info.do"
+  },
+  {
+   "id": "v-ggi-unjeong-lake-park",
+   "name": "운정호수공원",
+   "type": "culture_center",
+   "region": "경기",
+   "district": "파주시",
+   "address": "경기 파주시 소리천로 67",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://www.pajucf.or.kr/business/02_4.php",
+   "hours": null,
+   "closed": null,
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": null,
+    "kids_zone": null,
+    "cafe": null,
+    "locker": null
+   },
+   "source_url": "https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?cmsCntntsId=2789700"
+  },
+  {
+   "id": "v-ich-aci",
+   "name": "아트센터인천",
+   "type": "theater",
+   "region": "인천",
+   "district": "연수구",
+   "address": "인천 연수구 아트센터대로 222",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://www.aci.or.kr",
+   "hours": null,
+   "closed": null,
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": null,
+    "kids_zone": null,
+    "cafe": null,
+    "locker": null
+   },
+   "source_url": "https://www.aci.or.kr"
+  },
+  {
+   "id": "v-ich-bupyeong-art-center",
+   "name": "부평아트센터",
+   "type": "theater",
+   "region": "인천",
+   "district": "부평구",
+   "address": "인천 부평구 아트센터로 166",
+   "lat": null,
+   "lng": null,
+   "homepage": null,
+   "hours": "화–일 10:00–21:00",
+   "closed": "매주 월요일, 공휴일",
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": null,
+    "kids_zone": null,
+    "cafe": null,
+    "locker": null
+   },
+   "source_url": "https://info.koreacharts.com/tour/3457385/contents.html"
+  },
+  {
+   "id": "v-ich-city-history",
+   "name": "인천도시역사관",
+   "type": "museum",
+   "region": "인천",
+   "district": "연수구",
+   "address": "인천 연수구 인천타워대로 238",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://www.incheon.go.kr/museum",
+   "hours": "09:00–18:00",
+   "closed": "매주 월요일(공휴일이면 개관), 1월 1일",
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": null,
+    "kids_zone": null,
+    "cafe": null,
+    "locker": null
+   },
+   "source_url": "https://www.incheon.go.kr/museum/MU050102"
+  },
+  {
+   "id": "v-ich-geomdan",
+   "name": "검단선사박물관",
+   "type": "museum",
+   "region": "인천",
+   "district": "검단구",
+   "address": "인천 검단구 고산후로121번길 7",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://www.incheon.go.kr/museum",
+   "hours": null,
+   "closed": null,
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": null,
+    "kids_zone": null,
+    "cafe": null,
+    "locker": null
+   },
+   "source_url": "https://www.incheon.go.kr/museum/MU030210/3080323"
+  },
+  {
+   "id": "v-ich-iac",
+   "name": "인천문화예술회관",
+   "type": "theater",
+   "region": "인천",
+   "district": "남동구",
+   "address": "인천 남동구 예술로 149",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://www.incheon.go.kr/art",
+   "hours": null,
+   "closed": null,
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": null,
+    "kids_zone": null,
+    "cafe": null,
+    "locker": null
+   },
+   "source_url": "https://www.incheon.go.kr/res/RE050101/pblprfrDspyView?resveGroupSn=5&resveProgrmSeCode=C&progrmSn=10672&curPage=1"
+  },
+  {
+   "id": "v-ich-iap",
+   "name": "인천아트플랫폼",
+   "type": "gallery",
+   "region": "인천",
+   "district": "제물포구",
+   "address": "인천 제물포구 제물량로218번길 3",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://inartplatform.kr",
+   "hours": "11:00–18:00(전시)",
+   "closed": "매주 월요일, 1월 1일",
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": null,
+    "kids_zone": null,
+    "cafe": null,
+    "locker": null
+   },
+   "source_url": "https://inartplatform.kr/program/view?no=1370"
+  },
+  {
+   "id": "v-ich-icm",
+   "name": "인천광역시립박물관",
+   "type": "museum",
+   "region": "인천",
+   "district": "연수구",
+   "address": "인천 연수구 청량로160번길 26",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://www.incheon.go.kr/museum",
+   "hours": "09:00–18:00",
+   "closed": "매주 월요일(공휴일이면 개관), 1월 1일",
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": null,
+    "kids_zone": null,
+    "cafe": null,
+    "locker": null
+   },
+   "source_url": "https://www.incheon.go.kr/museum/MU010102"
+  },
+  {
+   "id": "v-ich-immigration",
+   "name": "한국이민사박물관",
+   "type": "museum",
+   "region": "인천",
+   "district": "제물포구",
+   "address": "인천 제물포구 월미로 329",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://www.incheon.go.kr/museum",
+   "hours": "09:00–18:00",
+   "closed": "매주 월요일(공휴일이면 개관), 1월 1일",
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": null,
+    "kids_zone": null,
+    "cafe": null,
+    "locker": null
+   },
+   "source_url": "https://www.incheon.go.kr/museum/MU040102"
+  },
+  {
+   "id": "v-ich-mow",
+   "name": "국립세계문자박물관",
+   "type": "museum",
+   "region": "인천",
+   "district": "연수구",
+   "address": "인천 연수구 센트럴로 217",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://www.mow.or.kr",
+   "hours": "10:00–18:00 (입장 마감 17:30)",
+   "closed": "매주 월요일(공휴일이면 개관 후 다음 평일 휴관), 1월 1일, 설날, 추석",
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": null,
+    "kids_zone": null,
+    "cafe": null,
+    "locker": null
+   },
+   "source_url": "https://www.yeonsu.go.kr/tour/tourism/museum2.asp"
+  },
+  {
+   "id": "v-ich-tribowl",
+   "name": "트라이보울",
+   "type": "theater",
+   "region": "인천",
+   "district": "연수구",
+   "address": "인천 연수구 인천타워대로 250",
+   "lat": null,
+   "lng": null,
+   "homepage": "http://www.tribowl.kr",
+   "hours": null,
+   "closed": null,
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": null,
+    "kids_zone": null,
+    "cafe": null,
+    "locker": null
+   },
+   "source_url": "https://www.incheon.go.kr/culture/CU020901/view?fcltySn=34"
+  },
+  {
+   "id": "v-sel-apma",
+   "name": "아모레퍼시픽미술관",
+   "type": "art_museum",
+   "region": "서울",
+   "district": "용산구",
+   "address": "서울 용산구 한강대로 100",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://apma.amorepacific.com",
+   "hours": "10:00–18:00",
+   "closed": "매주 월요일, 1월 1일, 설날, 추석",
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": null,
+    "kids_zone": null,
+    "cafe": null,
+    "locker": null
+   },
+   "source_url": "https://www.apgroup.com/int/ko/news/2026-08-21-2.html"
+  },
+  {
+   "id": "v-sel-chungmu",
+   "name": "충무아트센터",
+   "type": "theater",
+   "region": "서울",
+   "district": "중구",
+   "address": "서울 중구 퇴계로 387",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://www.caci.or.kr",
+   "hours": null,
+   "closed": null,
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": null,
+    "kids_zone": null,
+    "cafe": null,
+    "locker": null
+   },
+   "source_url": "https://www.caci.or.kr/product/ko/performance/2555"
+  },
+  {
+   "id": "v-sel-ddp",
+   "name": "동대문디자인플라자(DDP)",
+   "type": "culture_center",
+   "region": "서울",
+   "district": "중구",
+   "address": "서울 중구 을지로 281",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://ddp.or.kr",
+   "hours": null,
+   "closed": null,
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": null,
+    "kids_zone": true,
+    "cafe": null,
+    "locker": null
+   },
+   "source_url": "https://mediahub.seoul.go.kr/archives/2006740"
+  },
+  {
+   "id": "v-sel-gwanghwamun",
+   "name": "광화문광장 일대(서울윈터페스티벌)",
+   "type": "culture_center",
+   "region": "서울",
+   "district": "종로구",
+   "address": null,
+   "lat": null,
+   "lng": null,
+   "homepage": "https://www.winta.co.kr",
+   "hours": "프로그램별 상이",
+   "closed": null,
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": null,
+    "kids_zone": null,
+    "cafe": null,
+    "locker": null
+   },
+   "source_url": "https://www.winta.co.kr/"
+  },
+  {
+   "id": "v-sel-jeongdong",
+   "name": "국립정동극장",
+   "type": "theater",
+   "region": "서울",
+   "district": "중구",
+   "address": "서울 중구 정동길 43",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://www.jeongdong.or.kr",
+   "hours": null,
+   "closed": null,
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": null,
+    "kids_zone": null,
+    "cafe": null,
+    "locker": null
+   },
+   "source_url": "https://theme.archives.go.kr/next/koreaOfRecord/JeongdongTheater.do"
+  },
+  {
+   "id": "v-sel-mmca-seoul",
+   "name": "국립현대미술관 서울",
+   "type": "art_museum",
+   "region": "서울",
+   "district": "종로구",
+   "address": "서울 종로구 삼청로 30",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://www.mmca.go.kr",
+   "hours": "월·화·목·금·일 10:00–18:00, 수·토 10:00–21:00",
+   "closed": "1월 1일, 설날, 추석",
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": true,
+    "parking": true,
+    "kids_zone": null,
+    "cafe": true,
+    "locker": true
+   },
+   "source_url": "https://mmca.go.kr/eng/visitingInfo/seoulInfo.do"
+  },
+  {
+   "id": "v-sel-nfm",
+   "name": "국립민속박물관",
+   "type": "museum",
+   "region": "서울",
+   "district": "종로구",
+   "address": "서울 종로구 삼청로 37",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://www.nfm.go.kr",
+   "hours": "11–2월 09:00–17:00",
+   "closed": "매주 월요일(문화포털 2026년 안내 기준)",
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": null,
+    "kids_zone": null,
+    "cafe": null,
+    "locker": null
+   },
+   "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=74041"
+  },
+  {
+   "id": "v-sel-nmk",
+   "name": "국립중앙박물관",
+   "type": "museum",
+   "region": "서울",
+   "district": "용산구",
+   "address": "서울 용산구 서빙고로 137",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://www.museum.go.kr",
+   "hours": "월·화·목·금·일 09:30–17:30, 수·토 09:30–21:00 (입장 마감 30분 전)",
+   "closed": "1월 1일, 설날, 추석 / 3·6·9·12월 첫째 월요일 실내 전시실 휴관(2026-12-07)",
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": null,
+    "kids_zone": true,
+    "cafe": null,
+    "locker": true
+   },
+   "source_url": "https://www.museum.go.kr/MUSEUM/contents/M0101000000.do"
+  },
+  {
+   "id": "v-sel-ntok",
+   "name": "국립극장",
+   "type": "theater",
+   "region": "서울",
+   "district": "중구",
+   "address": "서울 중구 장충단로 59",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://www.ntok.go.kr",
+   "hours": null,
+   "closed": null,
+   "amenities": {
+    "wheelchair": true,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": null,
+    "kids_zone": null,
+    "cafe": null,
+    "locker": null
+   },
+   "source_url": "https://www.ntok.go.kr/ntok/pm/prfmng/performanceDetail.do?mi=21008&perfId=267148"
+  },
+  {
+   "id": "v-sel-sac",
+   "name": "예술의전당",
+   "type": "culture_center",
+   "region": "서울",
+   "district": "서초구",
+   "address": "서울 서초구 남부순환로 2406",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://www.sac.or.kr",
+   "hours": null,
+   "closed": null,
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": true,
+    "kids_zone": null,
+    "cafe": null,
+    "locker": null
+   },
+   "source_url": "https://sac.or.kr/site/eng/content/directionGuide"
+  },
+  {
+   "id": "v-sel-sejong",
+   "name": "세종문화회관",
+   "type": "theater",
+   "region": "서울",
+   "district": "종로구",
+   "address": "서울 종로구 세종대로 175",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://www.sejongpac.or.kr",
+   "hours": null,
+   "closed": null,
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": null,
+    "kids_zone": null,
+    "cafe": null,
+    "locker": null
+   },
+   "source_url": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=36793&menuNo=200320"
+  },
+  {
+   "id": "v-sel-sema-buk",
+   "name": "서울시립 북서울미술관",
+   "type": "art_museum",
+   "region": "서울",
+   "district": "노원구",
+   "address": "서울 노원구 동일로 1238",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://sema.seoul.go.kr",
+   "hours": "화–목 10:00–20:00, 금 10:00–21:00, 토·일·공휴일 10:00–18:00(11–2월) / 입장 마감 1시간 전",
+   "closed": "매주 월요일(공휴일이면 개관), 1월 1일",
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": null,
+    "kids_zone": null,
+    "cafe": null,
+    "locker": null
+   },
+   "source_url": "https://sema.seoul.go.kr/kr/whatson/exhibition/detail?exNo=1597141"
+  },
+  {
+   "id": "v-sel-sema-seosomun",
+   "name": "서울시립미술관 서소문본관",
+   "type": "art_museum",
+   "region": "서울",
+   "district": "중구",
+   "address": "서울 중구 덕수궁길 61",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://sema.seoul.go.kr",
+   "hours": "화–목 10:00–20:00, 금 10:00–21:00, 토·일·공휴일 10:00–18:00(11–2월) / 입장 마감 1시간 전",
+   "closed": "매주 월요일(공휴일이면 개관), 1월 1일",
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": null,
+    "kids_zone": null,
+    "cafe": true,
+    "locker": null
+   },
+   "source_url": "https://sema.seoul.go.kr/kr/whatson/exhibition/detail?exNo=1596752&acadmyEeNo=0&evtNo=0&glolangType=KOR"
+  },
+  {
+   "id": "v-sel-seoul-history-museum",
+   "name": "서울역사박물관",
+   "type": "museum",
+   "region": "서울",
+   "district": "종로구",
+   "address": "서울 종로구 새문안로 55",
+   "lat": null,
+   "lng": null,
+   "homepage": "https://museum.seoul.go.kr",
+   "hours": "09:00–18:00",
+   "closed": "매주 월요일, 1월 1일",
+   "amenities": {
+    "wheelchair": null,
+    "stroller": null,
+    "nursing_room": null,
+    "parking": null,
+    "kids_zone": null,
+    "cafe": null,
+    "locker": null
+   },
+   "source_url": "https://news.seoul.go.kr/culture/?p=91"
+  }
+ ],
+ "items": [
+  {
+   "id": "e-aci-amigo-2026",
+   "venue_id": "v-ich-aci",
+   "title": "AMIGO 2026 - 박규희, 강아솔, 김송현 〈세 명의 악사와 한 편의 밤〉",
+   "category": "공연",
+   "start_date": "2026-12-24",
+   "end_date": "2026-12-24",
+   "price": {
+    "base": 25000,
+    "note": "전석, 다목적홀 19:30, 100분"
+   },
+   "discounts": [
+    {
+     "type": "senior",
+     "label": "만 65세 이상",
+     "price": null,
+     "rate": 0.5,
+     "condition": null
+    },
+    {
+     "type": "disabled",
+     "label": "장애인",
+     "price": null,
+     "rate": 0.5,
+     "condition": "중증은 동반 1인 포함"
+    },
+    {
+     "type": "veteran",
+     "label": "국가유공자",
+     "price": null,
+     "rate": 0.5,
+     "condition": null
+    },
+    {
+     "type": "nuri_card",
+     "label": "문화누리카드",
+     "price": null,
+     "rate": 0.2,
+     "condition": null
+    }
+   ],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": null
+   },
+   "companions": [
+    "date",
+    "friend",
+    "parent"
+   ],
+   "age_limit": "초등학생 이상",
+   "summary": "세 명의 연주자가 크리스마스이브 밤을 함께 꾸미는 아트센터인천의 소규모 공연입니다. 전석 2만 5천 원으로 송도에서 조용한 성탄 전야를 보내기 좋습니다.",
+   "poster_url": "https://www.aci.or.kr/upload/image/20261106/1868593A53C745A2AEDE76EF4417D012.jpg",
+   "featured_works": [],
+   "organizer": "아트센터인천",
+   "organizer_type": "국공립",
+   "source_url": "https://www.aci.or.kr/main/show/view.do?show_type=all&viewType=img&sch_kind=1&SHOW_IDX=14254&menuNo=010000&subMenuNo=010100",
+   "booking_url": "https://www.aci.or.kr/main/show/view.do?show_type=all&viewType=img&sch_kind=1&SHOW_IDX=14254&menuNo=010000&subMenuNo=010100"
+  },
+  {
+   "id": "e-apma-sol-lewitt-open-structure",
+   "venue_id": "v-sel-apma",
+   "title": "Sol LeWitt: Open Structure",
+   "category": "전시",
+   "start_date": "2026-09-01",
+   "end_date": "2027-02-28",
+   "price": {
+    "base": 18000,
+    "note": "성인(만 19세 이상)"
+   },
+   "discounts": [
+    {
+     "type": "youth",
+     "label": "대학생·청소년(만 7~18세)",
+     "price": 14000,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "disabled",
+     "label": "장애인(보호자 1인 포함)",
+     "price": 9000,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "veteran",
+     "label": "국가유공자",
+     "price": 9000,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "child",
+     "label": "어린이(만 3~6세)",
+     "price": 9000,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "child",
+     "label": "36개월 미만",
+     "price": 0,
+     "rate": null,
+     "condition": null
+    }
+   ],
+   "docent": {
+    "available": null,
+    "schedule": "현장 도슨트 언급 없음, 무료 'APMA 가이드' 앱 오디오 해설"
+   },
+   "origin": {
+    "countries": [
+     "US"
+    ],
+    "theme": null
+   },
+   "companions": [
+    "solo",
+    "date",
+    "friend"
+   ],
+   "age_limit": null,
+   "summary": "개념미술가 솔 르윗의 구조와 드로잉 작업을 모은 개인전입니다. 현장 도슨트 대신 앱 오디오 해설이 있어 혼자 차분히 보기 좋습니다.",
+   "poster_url": "https://www.apgroup.com/int/ko/resource/images/misc/news/2026-08/content/img08212.jpg",
+   "featured_works": [],
+   "organizer": "아모레퍼시픽미술관",
+   "organizer_type": "사립",
+   "source_url": "https://www.apgroup.com/int/ko/news/2026-08-21-2.html",
+   "booking_url": "https://apma.amorepacific.com"
+  },
+  {
+   "id": "e-aram-christmas-concert-liberante",
+   "venue_id": "v-ggi-aramnuri",
+   "title": "2026 아람 크리스마스 콘서트 #2 - 리베란테",
+   "category": "공연",
+   "start_date": "2026-12-25",
+   "end_date": "2026-12-25",
+   "price": {
+    "base": 90000,
+    "note": "R석 기준(S 80,000·A 70,000·B 60,000원), 아람극장, 100분"
+   },
+   "discounts": [
+    {
+     "type": "senior",
+     "label": "만 65세 이상",
+     "price": null,
+     "rate": 0.3,
+     "condition": "동반 1인 포함"
+    },
+    {
+     "type": "youth",
+     "label": "만 24세 이하",
+     "price": null,
+     "rate": 0.3,
+     "condition": null
+    },
+    {
+     "type": "veteran",
+     "label": "국가유공자",
+     "price": null,
+     "rate": 0.5,
+     "condition": "동반 1인 포함"
+    },
+    {
+     "type": "disabled",
+     "label": "장애인",
+     "price": null,
+     "rate": 0.5,
+     "condition": "동반 1인 포함"
+    },
+    {
+     "type": "resident",
+     "label": "고양시민",
+     "price": null,
+     "rate": 0.3,
+     "condition": null
+    }
+   ],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": null
+   },
+   "companions": [
+    "date",
+    "parent",
+    "friend"
+   ],
+   "age_limit": "미취학 아동 입장 불가",
+   "summary": "리베란테가 크리스마스 저녁 아람극장에서 여는 연말 콘서트입니다. 부모님과 함께하는 크리스마스 공연으로 무난합니다.",
+   "poster_url": "https://ticketimage.interpark.com/Play/image/large/26/26014331_p.gif",
+   "featured_works": [],
+   "organizer": "고양문화재단(아람극장 기획공연)",
+   "organizer_type": "국공립",
+   "source_url": "https://nol.yanolja.com/ticket/products/26014331",
+   "booking_url": "https://nol.yanolja.com/ticket/products/26014331"
+  },
+  {
+   "id": "e-aram-spanish-masters-graphic-art",
+   "venue_id": "v-ggi-aramnuri",
+   "title": "스페인 미술 거장전 : 20세기 그래픽 아트를 열다",
+   "category": "전시",
+   "start_date": "2026-10-21",
+   "end_date": "2027-02-21",
+   "price": {
+    "base": 20000,
+    "note": "성인 기준(경기도 소식지 안내), 아람미술관"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "ES"
+    ],
+    "theme": "20세기 스페인 거장들의 그래픽 아트"
+   },
+   "companions": [
+    "date",
+    "parent",
+    "solo"
+   ],
+   "age_limit": null,
+   "summary": "20세기 스페인 거장들의 판화와 그래픽 작업을 모은 전시로, 고양 아람미술관에서 2월까지 열립니다. 일산 호수공원과 가까워 산책과 함께 계획하기 좋습니다.",
+   "poster_url": null,
+   "featured_works": [],
+   "organizer": null,
+   "organizer_type": null,
+   "source_url": "https://www.gg.go.kr/myggd/vol210/3_4.php",
+   "booking_url": null
+  },
+  {
+   "id": "e-bpac-musical-only-you",
+   "venue_id": "v-ich-bupyeong-art-center",
+   "title": "뮤지컬 〈당신만이〉",
+   "category": "뮤지컬",
+   "start_date": "2026-12-12",
+   "end_date": "2026-12-23",
+   "price": {
+    "base": 50000,
+    "note": "R석(1층) 기준, S석(2층) 35,000원, 달누리극장, 120분"
+   },
+   "discounts": [
+    {
+     "type": "senior",
+     "label": "만 65세 이상",
+     "price": null,
+     "rate": 0.5,
+     "condition": "증빙"
+    },
+    {
+     "type": "veteran",
+     "label": "국가유공자",
+     "price": null,
+     "rate": 0.5,
+     "condition": "증빙"
+    },
+    {
+     "type": "disabled",
+     "label": "장애인",
+     "price": null,
+     "rate": 0.5,
+     "condition": "중증은 동반 1인 포함"
+    },
+    {
+     "type": "resident",
+     "label": "부평구민·부평구 근무자",
+     "price": null,
+     "rate": 0.3,
+     "condition": "본인"
+    }
+   ],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": null
+   },
+   "companions": [
+    "date",
+    "friend",
+    "parent"
+   ],
+   "age_limit": "7세 이상",
+   "summary": "부평아트센터 달누리극장에서 12월 23일까지 이어지는 소극장 뮤지컬입니다. 평일 저녁과 주말 낮 공연이 있어 연말 데이트 일정에 맞추기 좋습니다.",
+   "poster_url": "https://ticketimage.interpark.com/Play/image/large/26/26015567_p.gif",
+   "featured_works": [],
+   "organizer": null,
+   "organizer_type": null,
+   "source_url": "https://nol.yanolja.com/ticket/products/26015567",
+   "booking_url": "https://nol.yanolja.com/ticket/products/26015567"
+  },
+  {
+   "id": "e-chungmu-rebecca",
+   "venue_id": "v-sel-chungmu",
+   "title": "뮤지컬 〈레베카〉",
+   "category": "뮤지컬",
+   "start_date": "2026-11-24",
+   "end_date": "2027-03-14",
+   "price": {
+    "base": 150000,
+    "note": "R석 기준(VIP 180,000·S 120,000·A 90,000원), 대극장"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "GB",
+     "AT"
+    ],
+    "theme": "대프니 듀 모리에 소설 원작의 오스트리아 뮤지컬"
+   },
+   "companions": [
+    "date",
+    "friend",
+    "solo"
+   ],
+   "age_limit": null,
+   "summary": "대프니 듀 모리에의 소설을 바탕으로 한 서스펜스 뮤지컬로, 충무아트센터 대극장에서 3월 중순까지 이어집니다. 넘버가 강렬해 뮤지컬 좋아하는 친구나 연인과 보기 좋습니다.",
+   "poster_url": "https://www.caci.or.kr/Down/Perf/202609/레베카_공연포스터_500x650.jpg",
+   "featured_works": [],
+   "organizer": "중구문화재단 / EMK",
+   "organizer_type": "민간기획",
+   "source_url": "https://news.seoul.go.kr/culture/archives/535568?listPage=1",
+   "booking_url": null
+  },
+  {
+   "id": "e-ddp-seoul-light-2026-winter",
+   "venue_id": "v-sel-ddp",
+   "title": "서울라이트 DDP 2026 겨울",
+   "category": "축제·행사",
+   "start_date": "2026-12-11",
+   "end_date": "2027-01-31",
+   "price": {
+    "base": 0,
+    "note": "무료. 메인 미디어파사드 12.17.~12.31. 18:00–22:00(금·토·12.24. 23:00까지)"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": null
+   },
+   "companions": [
+    "date",
+    "friend",
+    "kids",
+    "parent"
+   ],
+   "age_limit": null,
+   "summary": "DDP 외벽 전체를 스크린 삼아 미디어아트를 비추는 서울 대표 야간 빛 행사입니다. 메인 미디어파사드는 12월 17일부터 연말까지 저녁마다 상영됩니다.",
+   "poster_url": "https://www.winta.co.kr/front/seoul-winter-festival/assets/images/main/main_poster_seoul_light_ddp.jpg",
+   "featured_works": [],
+   "organizer": "서울디자인재단(서울특별시)",
+   "organizer_type": "지자체",
+   "source_url": "https://www.winta.co.kr/",
+   "booking_url": null
+  },
+  {
+   "id": "e-gcm-earth-friends",
+   "venue_id": "v-ggi-gcm",
+   "title": "3층 상설 전시 〈우리는 지구별 친구들〉",
+   "category": "상설전시",
+   "start_date": "2025-04-17",
+   "end_date": null,
+   "price": {
+    "base": 4000,
+    "note": "박물관 입장료(성인 개인) 기준. 다자녀 가정 50% 할인"
+   },
+   "discounts": [
+    {
+     "type": "resident",
+     "label": "경기도민",
+     "price": null,
+     "rate": 0.5,
+     "condition": "본인"
+    },
+    {
+     "type": "senior",
+     "label": "만 65세 이상",
+     "price": 0,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "nuri_card",
+     "label": "문화누리카드",
+     "price": 0,
+     "rate": null,
+     "condition": "서명"
+    },
+    {
+     "type": "veteran",
+     "label": "국가유공자 등",
+     "price": 0,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "disabled",
+     "label": "장애인",
+     "price": 0,
+     "rate": null,
+     "condition": "중증은 보호자 1인 포함"
+    },
+    {
+     "type": "child",
+     "label": "12개월 미만",
+     "price": 0,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "group",
+     "label": "단체",
+     "price": 2000,
+     "rate": null,
+     "condition": null
+    }
+   ],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": "지구에서 함께 사는 법"
+   },
+   "companions": [
+    "kids",
+    "parent"
+   ],
+   "age_limit": null,
+   "summary": "경기도어린이박물관 3층에 새로 꾸민 초등학생 눈높이의 상설 체험 전시입니다. 회차제로 운영되니 방문 전 회차를 확인하는 것이 좋습니다.",
+   "poster_url": "https://gcm.ggcf.kr/storage/upload/2025/04/11/yKem97hchwvQ3w5ZktDdYANmgVc9hCy1gIG44uYV.jpg",
+   "featured_works": [],
+   "organizer": "경기문화재단, 경기도어린이박물관",
+   "organizer_type": "국공립",
+   "source_url": "https://gcm.ggcf.kr/exhibitions/117",
+   "booking_url": null
+  },
+  {
+   "id": "e-gcm-seaquarium-no-plastic",
+   "venue_id": "v-ggi-gcm",
+   "title": "국립해양생물자원관 〈찾아가는 씨큐리움〉 이동 전시 《No Plastic? 11일 동안의 메뉴》",
+   "category": "전시",
+   "start_date": "2026-12-01",
+   "end_date": "2027-02-28",
+   "price": {
+    "base": 0,
+    "note": "무료"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": "해양 플라스틱과 바다 생물 보호"
+   },
+   "companions": [
+    "kids",
+    "parent"
+   ],
+   "age_limit": null,
+   "summary": "국립해양생물자원관의 찾아가는 이동 전시로, 플라스틱이 바다에 미치는 영향을 아이 눈높이에서 다룹니다. 겨울방학 내내 열려 아이와 들르기 좋습니다.",
+   "poster_url": "https://gcm.ggcf.kr/storage/upload/2026/12/02/ss5gHDKm6Ns8yZfsqesbOJ89rpM0gz2s91DrvhJX.jpg",
+   "featured_works": [],
+   "organizer": "국립해양생물자원관, 경기도어린이박물관, 경기문화재단",
+   "organizer_type": "국공립",
+   "source_url": "https://gcm.ggcf.kr/exhibitions/128",
+   "booking_url": null
+  },
+  {
+   "id": "e-geomdan-dolmen-kids-2026",
+   "venue_id": "v-ich-geomdan",
+   "title": "2026년 어린이 특별체험전 '바윗돌에 숨은 비밀, 인천 고인돌 이야기'",
+   "category": "전시",
+   "start_date": "2026-07-14",
+   "end_date": "2027-05-16",
+   "price": {
+    "base": 0,
+    "note": "무료"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": "청동기시대 고인돌"
+   },
+   "companions": [
+    "kids",
+    "parent"
+   ],
+   "age_limit": null,
+   "summary": "인천 곳곳에 남은 청동기시대 고인돌의 비밀을 아이 눈높이에서 하나씩 풀어 보는 어린이 체험전입니다. 무료라 아이와 가볍게 나들이하기 좋습니다.",
+   "poster_url": "https://www.incheon.go.kr/data/editor/20260706/202607061744067271.jpeg",
+   "featured_works": [],
+   "organizer": "인천광역시립박물관 검단선사박물관",
+   "organizer_type": "국공립",
+   "source_url": "https://www.incheon.go.kr/museum/MU030210/3080323",
+   "booking_url": null
+  },
+  {
+   "id": "e-gmoma-index-asia",
+   "venue_id": "v-ggi-gmoma",
+   "title": "사랑노동아시아하기",
+   "category": "전시",
+   "start_date": "2026-10-29",
+   "end_date": "2027-02-14",
+   "price": {
+    "base": 0,
+    "note": "무료(경기도미술관 관람 무료)"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR",
+     "JP",
+     "CN",
+     "VN",
+     "ID",
+     "PK",
+     "MY",
+     "SG"
+    ],
+    "theme": "아시아 8개국에서 활동하는 작가 14인·팀의 사랑과 노동"
+   },
+   "companions": [
+    "solo",
+    "friend",
+    "date"
+   ],
+   "age_limit": null,
+   "summary": "경기도미술관 20주년 특별전으로, 아시아 8개국 작가 14인·팀이 사랑과 노동을 주제로 한 작업을 선보입니다. 관람과 주차가 모두 무료입니다.",
+   "poster_url": "https://gmoma.ggcf.kr/storage/upload/2026/09/23/eBAoWeWCgH0WAFtXekcels5IdkvFfP2N7KAYYZKr.jpg",
+   "featured_works": [
+    {
+     "title": "울지 마세요",
+     "artist": "노원희",
+     "year": "2005",
+     "image_url": null
+    },
+    {
+     "title": "보트피플",
+     "artist": "투안 앤드류 응우옌",
+     "year": "2020",
+     "image_url": null
+    },
+    {
+     "title": "카나리",
+     "artist": "리에코 시가",
+     "year": "2007–2008",
+     "image_url": null
+    }
+   ],
+   "organizer": "경기도, 경기문화재단, 경기도미술관",
+   "organizer_type": "국공립",
+   "source_url": "https://gmoma.ggcf.kr/exhibitions/208",
+   "booking_url": null
+  },
+  {
+   "id": "e-gmoma-permanent-stop-and-rest",
+   "venue_id": "v-ggi-gmoma",
+   "title": "경기도미술관 상설전시 《멈춰서서》",
+   "category": "상설전시",
+   "start_date": "2023-09-15",
+   "end_date": null,
+   "price": {
+    "base": 0,
+    "note": "무료(경기도미술관 관람 무료)"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": null
+   },
+   "companions": [
+    "solo",
+    "parent",
+    "kids"
+   ],
+   "age_limit": null,
+   "summary": "작가 31명의 작품을 미술관 야외에 펼쳐 놓은 상설 전시입니다. 산책하듯 둘러보며 잠시 쉬어 가기 좋은 구성입니다.",
+   "poster_url": "https://gmoma.ggcf.kr/storage/upload/2024/01/09/1hIPrcQQ2nYZnnPQeJ1FBYwX9vzW4IFKa3qi0AEB.gif",
+   "featured_works": [],
+   "organizer": "경기문화재단, 경기도미술관",
+   "organizer_type": "국공립",
+   "source_url": "https://gmoma.ggcf.kr/exhibitions/49",
+   "booking_url": null
+  },
+  {
+   "id": "e-gwanghwamun-seoul-winter-festival-2026",
+   "venue_id": "v-sel-gwanghwamun",
+   "title": "2026 서울윈터페스티벌",
+   "category": "축제·행사",
+   "start_date": "2026-12-11",
+   "end_date": "2027-01-31",
+   "price": {
+    "base": 0,
+    "note": "무료(일부 프로그램 유료)"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": null
+   },
+   "companions": [
+    "date",
+    "friend",
+    "parent",
+    "kids"
+   ],
+   "age_limit": null,
+   "summary": "광화문광장 일대에서 서울라이트 광화문, 광화문 마켓, 서울빛초롱축제, 서울광장 스케이트장(12.18~), 제야의 종 등을 묶어 여는 서울시 겨울 축제입니다. 대부분 무료라 저녁 산책 코스로 잡기 좋습니다.",
+   "poster_url": "https://www.winta.co.kr/front/seoul-winter-festival/assets/images/main/main_poster_2026.jpg",
+   "featured_works": [],
+   "organizer": "서울특별시, 서울관광재단, 서울디자인재단, 서울경제진흥원, 서울특별시체육회",
+   "organizer_type": "지자체",
+   "source_url": "https://www.winta.co.kr/",
+   "booking_url": null
+  },
+  {
+   "id": "e-iac-2026-year-end-new-year-festival",
+   "venue_id": "v-ich-iac",
+   "title": "2026년 송년제야 문화축제",
+   "category": "축제·행사",
+   "start_date": "2026-12-31",
+   "end_date": "2026-12-31",
+   "price": {
+    "base": null,
+    "note": "관람료·시간 미기재"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": null
+   },
+   "companions": [
+    "parent",
+    "friend",
+    "date"
+   ],
+   "age_limit": null,
+   "summary": "인천광역시가 12월 31일 인천문화예술회관 대공연장에서 여는 해넘이·새해맞이 문화 행사입니다. 세부 프로그램과 시간은 아직 공개되지 않아 방문 전 확인이 필요합니다.",
+   "poster_url": null,
+   "featured_works": [],
+   "organizer": "인천광역시(예술정책과)",
+   "organizer_type": "지자체",
+   "source_url": "https://www.incheon.go.kr/res/RE050101/pblprfrDspyView?resveGroupSn=5&resveProgrmSeCode=C&progrmSn=10940&curPage=1",
+   "booking_url": null
+  },
+  {
+   "id": "e-iac-ghibli-ost-christmas",
+   "venue_id": "v-ich-iac",
+   "title": "지브리와 OST가 만나는 크리스마스",
+   "category": "공연",
+   "start_date": "2026-12-24",
+   "end_date": "2026-12-25",
+   "price": {
+    "base": 30000,
+    "note": "소공연장, 12.24. 19:30·12.25. 17:00"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "JP",
+     "KR"
+    ],
+    "theme": "애니메이션·드라마 OST"
+   },
+   "companions": [
+    "kids",
+    "parent",
+    "date"
+   ],
+   "age_limit": "24개월 이상",
+   "summary": "지브리 애니메이션과 드라마 OST를 크리스마스 분위기로 연주하는 소공연장 콘서트입니다. 24개월부터 입장할 수 있어 어린 자녀와 함께하는 성탄 공연으로 좋습니다.",
+   "poster_url": "https://www.incheon.go.kr/comm/getImage?srvcId=IRPblprfrDspy&upperNo=10938&fileTy=IMG&fileNo=1&thumbTy=L",
+   "featured_works": [],
+   "organizer": "웨스트앙상블",
+   "organizer_type": "민간기획",
+   "source_url": "https://www.incheon.go.kr/res/RE050101/pblprfrDspyView?resveGroupSn=5&resveProgrmSeCode=C&progrmSn=10938&curPage=1",
+   "booking_url": "https://nol.yanolja.com/ticket/products/26014563"
+  },
+  {
+   "id": "e-iac-ipo-2026-year-end-concert",
+   "venue_id": "v-ich-iac",
+   "title": "인천시립교향악단 기획연주회 \"2026 송년음악회\"",
+   "category": "공연",
+   "start_date": "2026-12-26",
+   "end_date": "2026-12-26",
+   "price": {
+    "base": 10000,
+    "note": "전석, 대공연장 17:00"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": null
+   },
+   "companions": [
+    "parent",
+    "date",
+    "solo"
+   ],
+   "age_limit": "8세 이상",
+   "summary": "인천시립교향악단이 한 해를 마무리하며 여는 송년 무대로, 전석 1만 원이라 부담 없이 갈 수 있습니다. 부모님과 연말 저녁을 보내기 좋은 공연입니다.",
+   "poster_url": "https://www.incheon.go.kr/comm/getImage?srvcId=IRPblprfrDspy&upperNo=10672&fileTy=IMG&fileNo=3&thumbTy=L",
+   "featured_works": [],
+   "organizer": "인천시립교향악단",
+   "organizer_type": "국공립",
+   "source_url": "https://www.incheon.go.kr/res/RE050101/pblprfrDspyView?resveGroupSn=5&resveProgrmSeCode=C&progrmSn=10672&curPage=1",
+   "booking_url": "https://www.incheon.go.kr/res/RE050101/pblprfrDspyView?resveGroupSn=5&resveProgrmSeCode=C&progrmSn=10672&curPage=1"
+  },
+  {
+   "id": "e-iap-bio-fresco",
+   "venue_id": "v-ich-iap",
+   "title": "《바이오 프레스코 – 물질과 생명 사이》",
+   "category": "전시",
+   "start_date": "2026-11-19",
+   "end_date": "2027-01-31",
+   "price": {
+    "base": null,
+    "note": "관람료 미기재"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR",
+     "FR"
+    ],
+    "theme": "한·프랑스 수교 140주년 기념, 기술·물질과 생명"
+   },
+   "companions": [
+    "friend",
+    "date",
+    "solo"
+   ],
+   "age_limit": null,
+   "summary": "한·프랑스 수교 140주년을 맞아 두 나라 작가 7팀이 물질과 생명 사이를 탐구하는 기획전입니다. 개항장 거리와 가까워 산책 겸 둘러보기 좋습니다.",
+   "poster_url": "https://inartplatform.kr/attach/view/eIialVfw3ruRC3PG7swZKuLa7tHqdq",
+   "featured_works": [],
+   "organizer": "인천아트플랫폼(협력: 프랑스 해외문화진흥원 디지털 노벰버)",
+   "organizer_type": "국공립",
+   "source_url": "https://inartplatform.kr/program/view?no=1370",
+   "booking_url": null
+  },
+  {
+   "id": "e-ich-city-history-permanent",
+   "venue_id": "v-ich-city-history",
+   "title": "인천도시역사관 상설전시",
+   "category": "상설전시",
+   "start_date": null,
+   "end_date": null,
+   "price": {
+    "base": 0,
+    "note": "무료"
+   },
+   "discounts": [],
+   "docent": {
+    "available": true,
+    "schedule": "자원봉사 해설 09:30~13:30, 13:30~17:30 (안내데스크 문의)"
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": "인천의 도시 변천사"
+   },
+   "companions": [
+    "parent",
+    "kids",
+    "solo"
+   ],
+   "age_limit": null,
+   "summary": "인천이 도시로 성장해 온 과정을 다루는 송도의 시립 역사관 상설 전시입니다. 무료이고 센트럴파크와 가까워 송도 나들이에 함께 넣기 좋습니다.",
+   "poster_url": null,
+   "featured_works": [],
+   "organizer": "인천광역시립박물관 인천도시역사관",
+   "organizer_type": "국공립",
+   "source_url": "https://www.incheon.go.kr/museum/MU050102",
+   "booking_url": null
+  },
+  {
+   "id": "e-icm-permanent",
+   "venue_id": "v-ich-icm",
+   "title": "인천광역시립박물관 상설전시",
+   "category": "상설전시",
+   "start_date": null,
+   "end_date": null,
+   "price": {
+    "base": 0,
+    "note": "무료"
+   },
+   "discounts": [],
+   "docent": {
+    "available": true,
+    "schedule": "자원봉사 해설 10:00~17:00, 안내데스크 신청"
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": null
+   },
+   "companions": [
+    "parent",
+    "kids",
+    "solo"
+   ],
+   "age_limit": null,
+   "summary": "인천의 선사시대부터 근대 개항기까지 지역사를 정리한 시립 박물관의 상설 전시입니다. 무료이고 안내데스크에서 자원봉사 해설을 신청할 수 있습니다.",
+   "poster_url": null,
+   "featured_works": [],
+   "organizer": "인천광역시립박물관",
+   "organizer_type": "국공립",
+   "source_url": "https://www.incheon.go.kr/museum/MU010102",
+   "booking_url": null
+  },
+  {
+   "id": "e-immigration-days-trapped-in-paradise",
+   "venue_id": "v-ich-immigration",
+   "title": "특별전 〈낙원에 갇힌 날들, 하와이 포로수용소 한인 포로의 기록〉",
+   "category": "전시",
+   "start_date": "2026-09-22",
+   "end_date": "2027-02-21",
+   "price": {
+    "base": 0,
+    "note": "무료"
+   },
+   "discounts": [],
+   "docent": {
+    "available": true,
+    "schedule": "문화관광해설 10:30·13:30·15:00"
+   },
+   "origin": {
+    "countries": [
+     "KR",
+     "US"
+    ],
+    "theme": "하와이 포로수용소에 수용된 한인 포로의 기록"
+   },
+   "companions": [
+    "solo",
+    "parent"
+   ],
+   "age_limit": null,
+   "summary": "하와이 포로수용소에 갇혔던 한인 포로들의 기록을 모은 특별전입니다. 월미도 바다와 가까워 산책과 함께 들르기 좋습니다.",
+   "poster_url": "https://www.incheon.go.kr/data/editor/20260912/202609121441347341.jpg",
+   "featured_works": [],
+   "organizer": "한국이민사박물관(인천광역시립박물관)",
+   "organizer_type": "국공립",
+   "source_url": "https://www.incheon.go.kr/museum/MU040210/3089258",
+   "booking_url": null
+  },
+  {
+   "id": "e-immigration-permanent",
+   "venue_id": "v-ich-immigration",
+   "title": "한국이민사박물관 상설전시",
+   "category": "상설전시",
+   "start_date": null,
+   "end_date": null,
+   "price": {
+    "base": 0,
+    "note": "무료"
+   },
+   "discounts": [],
+   "docent": {
+    "available": true,
+    "schedule": "문화관광해설 10:30·13:30·15:00"
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": "한인 해외 이민의 역사"
+   },
+   "companions": [
+    "parent",
+    "kids",
+    "solo"
+   ],
+   "age_limit": null,
+   "summary": "1902년 제물포에서 시작된 한인 해외 이민의 역사를 다루는 국내 유일의 이민사 박물관 상설 전시입니다. 정해진 시간에 해설을 들을 수 있어 아이와 함께 보기 좋습니다.",
+   "poster_url": null,
+   "featured_works": [],
+   "organizer": "한국이민사박물관(인천광역시립박물관)",
+   "organizer_type": "국공립",
+   "source_url": "https://www.incheon.go.kr/museum/MU040102",
+   "booking_url": null
+  },
+  {
+   "id": "e-jeongdong-arirang-2026",
+   "venue_id": "v-sel-jeongdong",
+   "title": "2026 국립정동극장 예술단 〈아리랑〉",
+   "category": "뮤지컬",
+   "start_date": "2026-12-02",
+   "end_date": "2026-12-27",
+   "price": {
+    "base": 60000,
+    "note": "전석"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": null
+   },
+   "companions": [
+    "parent",
+    "date",
+    "friend"
+   ],
+   "age_limit": null,
+   "summary": "국립정동극장 예술단이 12월 한 달 올리는 뮤지컬 〈아리랑〉으로, 전석 6만 원입니다. 덕수궁 돌담길 바로 옆이라 부모님과 산책을 겸한 연말 나들이로 좋습니다.",
+   "poster_url": "https://www.mcst.go.kr/attachFiles/cultureInfoCourt/monthServ/1790914672234.png",
+   "featured_works": [],
+   "organizer": "국립정동극장",
+   "organizer_type": "국공립",
+   "source_url": "https://www.mcst.go.kr/site/s_culture/culture/cultureView.jsp?pSeq=76013",
+   "booking_url": null
+  },
+  {
+   "id": "e-mmca-gwacheon-o-sense-museum",
+   "venue_id": "v-ggi-mmca-gwacheon",
+   "title": "오~감각미술관",
+   "category": "전시",
+   "start_date": "2026-04-30",
+   "end_date": "2027-02-21",
+   "price": {
+    "base": 0,
+    "note": "무료, 어린이미술관(화–일 10:00–17:30)"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": "어린이 대상 감각 주제 현대미술"
+   },
+   "companions": [
+    "kids",
+    "parent"
+   ],
+   "age_limit": null,
+   "summary": "과천관 어린이미술관에서 열리는 감각 주제 전시로, 깪·엄정순·함진 세 작가가 참여했습니다. 무료라 겨울방학 실내 나들이로 좋습니다.",
+   "poster_url": "https://www.mmca.go.kr/upload/exhibition/2026/03/202603250437045881725.png",
+   "featured_works": [],
+   "organizer": "국립현대미술관",
+   "organizer_type": "국공립",
+   "source_url": "https://www.mmca.go.kr/exhibitions/exhibitionsDetail.do?exhFlag=1&exhId=202603240002068",
+   "booking_url": null
+  },
+  {
+   "id": "e-mmca-seoul-art-of-reading",
+   "venue_id": "v-sel-mmca-seoul",
+   "title": "읽기의 기술",
+   "category": "전시",
+   "start_date": "2026-11-27",
+   "end_date": "2027-04-11",
+   "price": {
+    "base": 2000,
+    "note": "성인 기준. 수·토 야간(18~21시) 무료 관람"
+   },
+   "discounts": [
+    {
+     "type": "youth",
+     "label": "만 24세 미만",
+     "price": 0,
+     "rate": null,
+     "condition": "신분증 제시"
+    },
+    {
+     "type": "senior",
+     "label": "만 65세 이상",
+     "price": 0,
+     "rate": null,
+     "condition": "신분증 제시"
+    },
+    {
+     "type": "student",
+     "label": "대학생",
+     "price": 0,
+     "rate": null,
+     "condition": "학생증 제시"
+    },
+    {
+     "type": "culture_day",
+     "label": "매월 마지막 수요일 문화가 있는 날",
+     "price": 0,
+     "rate": null,
+     "condition": null
+    }
+   ],
+   "docent": {
+    "available": null,
+    "schedule": "도슨트 일정 미기재, 오디오 가이드 15트랙 제공"
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": "한국 그래픽 디자인과 한글 타이포그래피"
+   },
+   "companions": [
+    "solo",
+    "friend",
+    "date"
+   ],
+   "age_limit": null,
+   "summary": "한국 그래픽 디자인을 '읽기'라는 관점에서 살피는 전시로, 작가 40여 명의 작업이 나옵니다. 관람료가 2천 원이고 디자인과 글자에 관심 있다면 천천히 보기 좋습니다.",
+   "poster_url": "https://www.mmca.go.kr/upload/exhibition/2026/11/2026110602014256711896.png",
+   "featured_works": [],
+   "organizer": "국립현대미술관",
+   "organizer_type": "국공립",
+   "source_url": "https://www.mmca.go.kr/exhibitions/exhibitionsDetail.do?exhFlag=2&exhId=202601160002037",
+   "booking_url": null
+  },
+  {
+   "id": "e-mmca-seoul-do-ho-suh",
+   "venue_id": "v-sel-mmca-seoul",
+   "title": "서도호",
+   "category": "전시",
+   "start_date": "2026-08-27",
+   "end_date": "2027-02-09",
+   "price": {
+    "base": 8000,
+    "note": "성인 기준. 수·토 야간(18~21시) 무료 관람"
+   },
+   "discounts": [
+    {
+     "type": "youth",
+     "label": "만 24세 미만",
+     "price": 0,
+     "rate": null,
+     "condition": "신분증 제시"
+    },
+    {
+     "type": "senior",
+     "label": "만 65세 이상",
+     "price": 0,
+     "rate": null,
+     "condition": "신분증 제시"
+    },
+    {
+     "type": "student",
+     "label": "대학생",
+     "price": 0,
+     "rate": null,
+     "condition": "학생증 제시"
+    },
+    {
+     "type": "culture_day",
+     "label": "매월 마지막 수요일 문화가 있는 날",
+     "price": 0,
+     "rate": null,
+     "condition": null
+    }
+   ],
+   "docent": {
+    "available": null,
+    "schedule": "도슨트 일정 미기재, 오디오 가이드 12트랙 제공"
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": null
+   },
+   "companions": [
+    "solo",
+    "date",
+    "friend",
+    "parent"
+   ],
+   "age_limit": null,
+   "summary": "국립현대미술관 서울관 지하 3개 전시실을 채운 서도호의 대규모 개인전입니다. 집과 거주를 다뤄 온 작가의 설치 작품을 오디오 가이드와 함께 볼 수 있습니다.",
+   "poster_url": "https://www.mmca.go.kr/upload/exhibition/2026/08/2026080601320984017478.png",
+   "featured_works": [
+    {
+     "title": "둥지/들",
+     "artist": "서도호",
+     "year": "2024",
+     "image_url": null
+    }
+   ],
+   "organizer": "국립현대미술관",
+   "organizer_type": "국공립",
+   "source_url": "https://www.mmca.go.kr/exhibitions/exhibitionsDetail.do?exhFlag=2&exhId=202601200002041",
+   "booking_url": null
+  },
+  {
+   "id": "e-mow-from-dots-to-the-world",
+   "venue_id": "v-ich-mow",
+   "title": "점에서 세상으로 : 훈맹정음 100주년",
+   "category": "전시",
+   "start_date": "2026-10-07",
+   "end_date": "2027-02-14",
+   "price": {
+    "base": null,
+    "note": "관람료 미기재"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": "한글 점자 훈맹정음 반포 100주년"
+   },
+   "companions": [
+    "parent",
+    "kids",
+    "solo"
+   ],
+   "age_limit": null,
+   "summary": "한글 점자 훈맹정음 100주년을 맞아 점자의 탄생과 의미를 소개하는 특별전으로, 내 이름을 점자로 찾아보는 체험도 있습니다. 입구에 돋보기와 색각 보정 안경이 준비된 접근성 높은 전시입니다.",
+   "poster_url": null,
+   "featured_works": [
+    {
+     "title": "훈맹정음 점자표(국가등록문화유산)",
+     "artist": "박두성",
+     "year": null,
+     "image_url": null
+    }
+   ],
+   "organizer": "국립세계문자박물관",
+   "organizer_type": "국공립",
+   "source_url": "https://www.mow.or.kr/prog/speclDspy/02/kor/sub02_02_02/list.do",
+   "booking_url": null
+  },
+  {
+   "id": "e-nfm-zero-north-korea",
+   "venue_id": "v-sel-nfm",
+   "title": "제로ZERO: 민속의 길에서 만난 북한",
+   "category": "전시",
+   "start_date": "2026-08-12",
+   "end_date": "2027-02-14",
+   "price": {
+    "base": 0,
+    "note": "무료(경복궁 입장료는 별도)"
+   },
+   "discounts": [],
+   "docent": {
+    "available": true,
+    "schedule": "전시해설 운영(2026.9.1.~2027.2.12.), 회차는 박물관 공지 확인"
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": "북한 지역의 민속과 생활 문화"
+   },
+   "companions": [
+    "parent",
+    "solo",
+    "friend"
+   ],
+   "age_limit": null,
+   "summary": "민속 자료와 그림으로 북한 지역의 생활 문화를 짚어 보는 기획전입니다. 무료이고 해설이 있어 부모님과 함께 보기 좋습니다.",
+   "poster_url": "https://www.nfm.go.kr/site/home/upload/planExhibition/planExhibition_20260811150913_01882513d5fa7c329e940dda99b12147.jpg",
+   "featured_works": [
+    {
+     "title": "기생 계월향 초상",
+     "artist": null,
+     "year": "1815",
+     "image_url": null
+    },
+    {
+     "title": "원산항 풍경",
+     "artist": "김준근",
+     "year": "19세기",
+     "image_url": null
+    },
+    {
+     "title": "원산",
+     "artist": "엘리자베스 키스",
+     "year": "1921",
+     "image_url": null
+    }
+   ],
+   "organizer": "국립민속박물관",
+   "organizer_type": "국공립",
+   "source_url": "https://www.nfm.go.kr/user/planexhibition/home/20/selectPlanExhibitionNView.do?planExhibitionIdx=1640&page=1",
+   "booking_url": null
+  },
+  {
+   "id": "e-njp-star-trigram",
+   "venue_id": "v-ggi-njp",
+   "title": "별, 괘卦",
+   "category": "전시",
+   "start_date": "2026-07-16",
+   "end_date": "2027-02-14",
+   "price": {
+    "base": 0,
+    "note": "백남준아트센터 기본 관람 무료(관람안내 기준)"
+   },
+   "discounts": [],
+   "docent": {
+    "available": true,
+    "schedule": "화~금 14:00·16:00 / 토·일 11:00·13:00·14:00·16:00"
+   },
+   "origin": {
+    "countries": [
+     "KR",
+     "US"
+    ],
+    "theme": "제1회 백남준미디어아트페스티벌"
+   },
+   "companions": [
+    "solo",
+    "friend",
+    "date",
+    "parent"
+   ],
+   "age_limit": null,
+   "summary": "제1회 백남준미디어아트페스티벌 전시로, 〈비너스〉·〈시리우스〉 등 별과 우주를 다룬 백남준 작품을 모았습니다. 주말에도 도슨트가 여러 번 있어 처음 가는 사람도 이해하기 쉽습니다.",
+   "poster_url": "https://njp.ggcf.kr/storage/upload/2026/06/19/8tqXC8gCBCmSgwhAIleMl1IR2aYEN9rdpje7CibI.jpg",
+   "featured_works": [
+    {
+     "title": "비너스",
+     "artist": "백남준",
+     "year": "1990",
+     "image_url": null
+    },
+    {
+     "title": "시리우스",
+     "artist": "백남준",
+     "year": "1990",
+     "image_url": null
+    },
+    {
+     "title": "가상의 금성으로 가는 로켓선",
+     "artist": "백남준",
+     "year": "1991",
+     "image_url": null
+    }
+   ],
+   "organizer": "경기문화재단, 백남준아트센터",
+   "organizer_type": "국공립",
+   "source_url": "https://njp.ggcf.kr/exhibitions/244",
+   "booking_url": null
+  },
+  {
+   "id": "e-njp-transloca-ripples-in-the-sky",
+   "venue_id": "v-ggi-njp",
+   "title": "현대 트랜스로컬 시리즈: 하늘의 잔물결을 따라 - 달, 메아리, 모기, 그리고 밈",
+   "category": "전시",
+   "start_date": "2026-11-05",
+   "end_date": "2027-03-28",
+   "price": {
+    "base": 0,
+    "note": "백남준아트센터 기본 관람 무료(관람안내 기준)"
+   },
+   "discounts": [],
+   "docent": {
+    "available": true,
+    "schedule": "화~금 14:00·16:00 / 토·일 11:00·13:00·14:00·16:00"
+   },
+   "origin": {
+    "countries": [
+     "KR",
+     "BR"
+    ],
+    "theme": "백남준아트센터·브라질 상파울루 피나코테카 공동기획 다국적 작가전"
+   },
+   "companions": [
+    "solo",
+    "friend",
+    "date"
+   ],
+   "age_limit": null,
+   "summary": "브라질 상파울루 피나코테카 미술관과 함께 꾸린 국제 기획전으로, 작가 네 명이 달·메아리·모기·밈을 실마리로 작업을 펼칩니다. 관람은 무료이고 주말에도 도슨트가 있습니다.",
+   "poster_url": "https://njp.ggcf.kr/storage/upload/2026/09/23/vgcFflescbXwFSSsAui2HknYwgdJosTCC4t09Asi.jpg",
+   "featured_works": [
+    {
+     "title": "옛 달, 새 달",
+     "artist": "제인 진 카이젠",
+     "year": "2026",
+     "image_url": null
+    }
+   ],
+   "organizer": "경기문화재단 백남준아트센터, 상파울루 피나코테카 미술관",
+   "organizer_type": "국공립",
+   "source_url": "https://njp.ggcf.kr/exhibitions/247",
+   "booking_url": null
+  },
+  {
+   "id": "e-nmk-dunhuang-sutra",
+   "venue_id": "v-sel-nmk",
+   "title": "천년의 봉인을 열다-돈황 불교 사경 소장품 특별공개",
+   "category": "전시",
+   "start_date": "2026-10-23",
+   "end_date": "2027-01-24",
+   "price": {
+    "base": 0,
+    "note": "상설전시관 3층 세계문화관 중앙아시아실 내 공개(상설전시관 무료)"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "CN"
+    ],
+    "theme": "중앙아시아 돈황 불교 사경"
+   },
+   "companions": [
+    "solo",
+    "parent"
+   ],
+   "age_limit": null,
+   "summary": "박물관이 소장한 돈황 불교 사경을 꺼내 보이는 작은 특별 공개입니다. 상설전시관 안에 있어 무료로 들를 수 있고, 1월 하순에 끝납니다.",
+   "poster_url": null,
+   "featured_works": [
+    {
+     "title": "『대지도론』",
+     "artist": null,
+     "year": null,
+     "image_url": null
+    },
+    {
+     "title": "『대반야경』",
+     "artist": null,
+     "year": null,
+     "image_url": null
+    },
+    {
+     "title": "명상하는 승려",
+     "artist": null,
+     "year": null,
+     "image_url": null
+    }
+   ],
+   "organizer": "국립중앙박물관",
+   "organizer_type": "국공립",
+   "source_url": "https://www.museum.go.kr/MUSEUM/contents/M0202010000.do?schM=view&menuId=current&exhiSpThemId=3832496&listType=gallery",
+   "booking_url": null
+  },
+  {
+   "id": "e-nmk-marie-antoinette-style",
+   "venue_id": "v-sel-nmk",
+   "title": "마리 앙투아네트 스타일",
+   "category": "전시",
+   "start_date": "2026-12-18",
+   "end_date": "2027-03-31",
+   "price": {
+    "base": 8000,
+    "note": "성인 개인 기준"
+   },
+   "discounts": [
+    {
+     "type": "youth",
+     "label": "청소년",
+     "price": 6000,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "child",
+     "label": "어린이",
+     "price": 4000,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "senior",
+     "label": "만 65세 이상",
+     "price": 0,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "child",
+     "label": "유아",
+     "price": 0,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "culture_day",
+     "label": "문화가 있는 날(매주 수요일 18시 이후 회차)",
+     "price": null,
+     "rate": 0.5,
+     "condition": "당일 구매 한정"
+    },
+    {
+     "type": "group",
+     "label": "단체",
+     "price": 7000,
+     "rate": null,
+     "condition": null
+    }
+   ],
+   "docent": {
+    "available": false,
+    "schedule": "상주 도슨트 대신 앱 오디오 가이드(개인 휴대폰·이어폰 지참) 예정, 큐레이터와의 대화 월 2~3회 예정"
+   },
+   "origin": {
+    "countries": [
+     "FR",
+     "GB"
+    ],
+    "theme": "마리 앙투아네트와 그 영향을 받은 패션·장식미술(영국 V&A 공동 개최)"
+   },
+   "companions": [
+    "date",
+    "friend",
+    "parent",
+    "solo"
+   ],
+   "age_limit": null,
+   "summary": "마리 앙투아네트의 소지품과 그녀에게서 영향을 받은 후대의 패션·공예 작품 190여 점을 모은 전시입니다. 영국 V&A와 함께 꾸린 전시로 12월 18일에 개막합니다.",
+   "poster_url": null,
+   "featured_works": [],
+   "organizer": "국립중앙박물관, 빅토리아앨버트박물관(V&A)",
+   "organizer_type": "국공립",
+   "source_url": "https://www.museum.go.kr/MUSEUM/contents/M0202020000.do?schM=view&menuId=current&exhiSpThemId=3763677&listType=gallery",
+   "booking_url": "https://www.ticketlink.co.kr/product/67417"
+  },
+  {
+   "id": "e-nmk-modern-art-kunsthaus-zurich",
+   "venue_id": "v-sel-nmk",
+   "title": "모던 아트의 탄생 - 스위스 쿤스트하우스 취리히 소장품 특별전",
+   "category": "전시",
+   "start_date": "2026-11-27",
+   "end_date": "2027-04-18",
+   "price": {
+    "base": 20000,
+    "note": "성인(25~64세) 개인 기준"
+   },
+   "discounts": [
+    {
+     "type": "youth",
+     "label": "청소년(13~24세)",
+     "price": 18000,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "child",
+     "label": "어린이(7~12세)",
+     "price": 12000,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "child",
+     "label": "유아",
+     "price": 10000,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "senior",
+     "label": "만 65세 이상",
+     "price": 10000,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "disabled",
+     "label": "등록 장애인",
+     "price": 0,
+     "rate": null,
+     "condition": "동반 1인 포함 무료"
+    },
+    {
+     "type": "veteran",
+     "label": "국가유공자·국가보훈대상자",
+     "price": 0,
+     "rate": null,
+     "condition": "본인 및 동반 1인 무료"
+    },
+    {
+     "type": "nuri_card",
+     "label": "문화누리카드 소지자",
+     "price": 0,
+     "rate": null,
+     "condition": "본인 무료"
+    },
+    {
+     "type": "culture_day",
+     "label": "문화가 있는 날(매주 수요일 18시 이후 회차)",
+     "price": null,
+     "rate": 0.5,
+     "condition": "당일 구매 한정"
+    },
+    {
+     "type": "group",
+     "label": "단체(10인 이상) 성인",
+     "price": 18000,
+     "rate": null,
+     "condition": null
+    }
+   ],
+   "docent": {
+    "available": true,
+    "schedule": "월~금 14:00·16:00(수요일 19:00 추가), 토 16:00 / 2026.12.8.부터, 무료·사전예약(해당 회차 관람권 필요)"
+   },
+   "origin": {
+    "countries": [
+     "CH",
+     "FR",
+     "DE"
+    ],
+    "theme": "스위스 쿤스트하우스 취리히 소장 근대 미술(호들러·모네·마티스 등)"
+   },
+   "companions": [
+    "solo",
+    "date",
+    "parent",
+    "friend"
+   ],
+   "age_limit": null,
+   "summary": "취리히 쿤스트하우스 소장품으로 인상주의 이후 모던 아트가 자리 잡는 과정을 따라갑니다. 스위스 화가 호들러부터 모네·마티스까지 한 번에 비교해 볼 수 있습니다.",
+   "poster_url": null,
+   "featured_works": [
+    {
+     "title": "디에프의 절벽",
+     "artist": "클로드 모네",
+     "year": "1882",
+     "image_url": null
+    },
+    {
+     "title": "마고",
+     "artist": "앙리 마티스",
+     "year": "1906",
+     "image_url": null
+    },
+    {
+     "title": "멀리서 들려오는 노래",
+     "artist": "페르디난트 호들러",
+     "year": "1914년경",
+     "image_url": null
+    }
+   ],
+   "organizer": "국립중앙박물관, 쿤스트하우스 취리히, 서울신문",
+   "organizer_type": "국공립",
+   "source_url": "https://www.museum.go.kr/MUSEUM/contents/M0202010000.do?schM=view&menuId=current&exhiSpThemId=3763678&listType=gallery",
+   "booking_url": "https://www.ticketlink.co.kr/product/66182"
+  },
+  {
+   "id": "e-nmk-permanent",
+   "venue_id": "v-sel-nmk",
+   "title": "국립중앙박물관 상설전시",
+   "category": "상설전시",
+   "start_date": null,
+   "end_date": null,
+   "price": {
+    "base": 0,
+    "note": "상설전시관 무료(유료 특별전 별도)"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": null
+   },
+   "companions": [
+    "solo",
+    "parent",
+    "kids",
+    "friend",
+    "date"
+   ],
+   "age_limit": null,
+   "summary": "선사시대부터 근현대까지 한국 문화재를 시대별로 둘러볼 수 있는 국내 최대 규모의 상설 전시입니다. 무료이고 수·토요일은 밤 9시까지 열어 퇴근 후 들르기에도 좋습니다.",
+   "poster_url": null,
+   "featured_works": [],
+   "organizer": "국립중앙박물관",
+   "organizer_type": "국공립",
+   "source_url": "https://www.museum.go.kr/MUSEUM/contents/M0101000000.do",
+   "booking_url": null
+  },
+  {
+   "id": "e-nmk-yi-in-sang",
+   "venue_id": "v-sel-nmk",
+   "title": "아는 사람만 아는 문인화가, 이인상",
+   "category": "전시",
+   "start_date": "2026-11-27",
+   "end_date": "2027-03-14",
+   "price": {
+    "base": 0,
+    "note": "상설전시관 서화1실 내 주제전(상설전시관 무료)"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": null
+   },
+   "companions": [
+    "solo",
+    "parent"
+   ],
+   "age_limit": null,
+   "summary": "조선 후기 문인화가 이인상의 글씨와 그림을 서화실 한쪽에 모은 주제전입니다. 조용히 혼자 집중해서 보기 좋은 규모입니다.",
+   "poster_url": null,
+   "featured_works": [
+    {
+     "title": "검선도",
+     "artist": "이인상",
+     "year": "1753년 이후 추정",
+     "image_url": "https://www.museum.go.kr/crosseditor/binary/images/000007/20261130110942483_PZMRHYX6.png"
+    },
+    {
+     "title": "구룡연",
+     "artist": "이인상",
+     "year": "1752",
+     "image_url": "https://www.museum.go.kr/crosseditor/binary/images/000007/20261130110922226_6UIGZSG1.png"
+    },
+    {
+     "title": "설송도",
+     "artist": "이인상",
+     "year": "18세기 중반",
+     "image_url": "https://www.museum.go.kr/crosseditor/binary/images/000007/20261130110823400_E4YG3GS8.png"
+    }
+   ],
+   "organizer": "국립중앙박물관",
+   "organizer_type": "국공립",
+   "source_url": "https://www.museum.go.kr/MUSEUM/contents/M0202010000.do?schM=view&menuId=current&exhiSpThemId=3888807&listType=gallery",
+   "booking_url": null
+  },
+  {
+   "id": "e-ntok-dajeonghi-sesangeul-nurimyeon",
+   "venue_id": "v-sel-ntok",
+   "title": "국립극장 기획 〈다정히 세상을 누리면〉",
+   "category": "연극",
+   "start_date": "2026-12-17",
+   "end_date": "2026-12-20",
+   "price": {
+    "base": 40000,
+    "note": "R석 기준(S석 30,000원), 달오름극장, 100분"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": null
+   },
+   "companions": [
+    "parent",
+    "kids",
+    "friend"
+   ],
+   "age_limit": "초등학생 이상",
+   "summary": "국립극장이 기획해 달오름극장에서 나흘 동안 올리는 100분짜리 연극입니다. 초등학생부터 볼 수 있어 아이와 함께 보기 좋습니다.",
+   "poster_url": "https://www.ntok.go.kr/upload/hms/prfrm/img_6d5d367b-4ce5-456e-b76d-459836c5ef671793610401190.jpg",
+   "featured_works": [],
+   "organizer": "국립극장",
+   "organizer_type": "국공립",
+   "source_url": "https://www.ntok.go.kr/ntok/pm/prfmng/performanceDetail.do?mi=21008&perfId=267148",
+   "booking_url": "https://www.ntok.go.kr/ntok/pm/prfmng/performanceDetail.do?mi=21008&perfId=267148"
+  },
+  {
+   "id": "e-sac-nutcracker-knb-2026",
+   "venue_id": "v-sel-sac",
+   "title": "2026 예술의전당 & 국립발레단 〈호두까기인형〉",
+   "category": "공연",
+   "start_date": "2026-12-11",
+   "end_date": "2026-12-27",
+   "price": {
+    "base": 120000,
+    "note": "R석 기준(S 100,000·A 60,000·B 30,000·C 10,000원), 오페라극장"
+   },
+   "discounts": [
+    {
+     "type": "senior",
+     "label": "만 65세 이상",
+     "price": null,
+     "rate": 0.4,
+     "condition": "1매"
+    },
+    {
+     "type": "youth",
+     "label": "청소년(13~24세)",
+     "price": null,
+     "rate": 0.3,
+     "condition": null
+    },
+    {
+     "type": "child",
+     "label": "어린이",
+     "price": null,
+     "rate": 0.3,
+     "condition": null
+    },
+    {
+     "type": "disabled",
+     "label": "장애인(1~3급)",
+     "price": null,
+     "rate": 0.5,
+     "condition": "동반 1인 포함"
+    },
+    {
+     "type": "veteran",
+     "label": "국가유공자",
+     "price": null,
+     "rate": 0.5,
+     "condition": "동반 1인 포함"
+    },
+    {
+     "type": "nuri_card",
+     "label": "문화누리카드",
+     "price": null,
+     "rate": 0.5,
+     "condition": "1매"
+    },
+    {
+     "type": "group",
+     "label": "단체",
+     "price": null,
+     "rate": 0.2,
+     "condition": null
+    }
+   ],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR",
+     "RU"
+    ],
+    "theme": "차이콥스키 음악의 고전 발레를 국립발레단이 공연"
+   },
+   "companions": [
+    "kids",
+    "parent",
+    "date",
+    "friend"
+   ],
+   "age_limit": "만 48개월 이상",
+   "summary": "국립발레단이 오페라극장에서 올리는 연말 대표 발레로, 120분 동안 크리스마스 이야기를 화려한 무대로 풀어냅니다. 아이와 처음 보는 발레로도 무난하며 일부 회차는 이미 매진입니다.",
+   "poster_url": null,
+   "featured_works": [],
+   "organizer": "예술의전당, 국립발레단",
+   "organizer_type": "국공립",
+   "source_url": "https://www.sac.or.kr/site/main/show/show_view?SN=86292",
+   "booking_url": "https://www.sac.or.kr/site/main/show/show_view?SN=86292"
+  },
+  {
+   "id": "e-sac-spanish-art-500-years",
+   "venue_id": "v-sel-sac",
+   "title": "스페인 미술 500년: 빛과 어둠의 연대기",
+   "category": "전시",
+   "start_date": "2026-09-22",
+   "end_date": "2027-01-20",
+   "price": {
+    "base": 23000,
+    "note": "성인 기준, 한가람디자인미술관 1~3전시실. 36개월 미만 무료, 기초생활수급자 11,500원"
+   },
+   "discounts": [
+    {
+     "type": "youth",
+     "label": "청소년(만 13~18세)",
+     "price": 18000,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "child",
+     "label": "어린이",
+     "price": 14000,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "senior",
+     "label": "만 65세 이상",
+     "price": 11500,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "veteran",
+     "label": "국가유공자",
+     "price": 11500,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "disabled",
+     "label": "장애인",
+     "price": 11500,
+     "rate": null,
+     "condition": null
+    }
+   ],
+   "docent": {
+    "available": true,
+    "schedule": "12월 화~금 11:30·14:00·16:00 (1인 5,000원 별도, 선착순 30명)"
+   },
+   "origin": {
+    "countries": [
+     "ES"
+    ],
+    "theme": "미국 히스패닉 소사이어티 소장 스페인 미술 500년(벨라스케스·고야·소로야 등)"
+   },
+   "companions": [
+    "date",
+    "parent",
+    "solo",
+    "friend"
+   ],
+   "age_limit": null,
+   "summary": "벨라스케스와 고야, 소로야까지 스페인 미술 500년을 미국 히스패닉 소사이어티 소장품으로 훑는 전시입니다. 1월 20일까지라 연말 데이트나 부모님과의 나들이로 서두를 만합니다.",
+   "poster_url": "https://www.sac.or.kr/site/main/file/thumbnail/uu/bbb25126f8ae4a2e905b8a234ec9cf5f",
+   "featured_works": [],
+   "organizer": "한국경제신문, Hispanic Society Museum & Library",
+   "organizer_type": "민간기획",
+   "source_url": "https://www.sac.or.kr/site/main/show/show_view?SN=77679",
+   "booking_url": "https://nol.yanolja.com/ticket/products/26012277"
+  },
+  {
+   "id": "e-sejong-christmas-carol",
+   "venue_id": "v-sel-sejong",
+   "title": "크리스마스 캐럴",
+   "category": "뮤지컬",
+   "start_date": "2026-12-02",
+   "end_date": "2026-12-27",
+   "price": {
+    "base": 80000,
+    "note": "R석 기준(S석 60,000원), 세종M씨어터"
+   },
+   "discounts": [
+    {
+     "type": "youth",
+     "label": "청소년(2002년 이후 출생)",
+     "price": null,
+     "rate": 0.3,
+     "condition": null
+    },
+    {
+     "type": "senior",
+     "label": "경로(1961년 이전 출생)",
+     "price": null,
+     "rate": 0.5,
+     "condition": null
+    },
+    {
+     "type": "disabled",
+     "label": "장애인",
+     "price": null,
+     "rate": 0.5,
+     "condition": "동반 1인 포함"
+    },
+    {
+     "type": "veteran",
+     "label": "국가유공자",
+     "price": null,
+     "rate": 0.5,
+     "condition": "동반 1인 포함"
+    },
+    {
+     "type": "nuri_card",
+     "label": "문화누리카드",
+     "price": null,
+     "rate": 0.5,
+     "condition": "본인"
+    },
+    {
+     "type": "group",
+     "label": "단체(20인 이상)",
+     "price": null,
+     "rate": 0.2,
+     "condition": null
+    }
+   ],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": null
+   },
+   "companions": [
+    "kids",
+    "parent",
+    "date"
+   ],
+   "age_limit": "만 5세 이상",
+   "summary": "서울시뮤지컬단이 세종M씨어터에서 올리는 100분짜리 크리스마스 뮤지컬입니다. 다섯 살부터 볼 수 있어 아이와 함께하는 연말 공연으로 알맞습니다.",
+   "poster_url": "https://www.sejongpac.or.kr/cmmn/file/imageSrc.do?fileStreCours=faec0c25744c22e99776405c0fa72802209f208f4f91b50c572597aa17e301b1&streFileNm=f6296d7200d438db7e6dc4c6bfd806eb78acf22ad382fd1900d9737f2a504ebb",
+   "featured_works": [],
+   "organizer": "세종문화회관(서울시뮤지컬단)",
+   "organizer_type": "국공립",
+   "source_url": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=36793&menuNo=200320",
+   "booking_url": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=36793&menuNo=200320"
+  },
+  {
+   "id": "e-sema-buk-sound-is-always-alive",
+   "venue_id": "v-sel-sema-buk",
+   "title": "국제교류전 《사운드는 언제나 살아있다》",
+   "category": "전시",
+   "start_date": "2026-12-10",
+   "end_date": "2027-03-21",
+   "price": {
+    "base": 0,
+    "note": "무료"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "PL",
+     "DE",
+     "KR"
+    ],
+    "theme": "1957년 설립된 폴란드 라디오 실험 스튜디오와 사운드 아트"
+   },
+   "companions": [
+    "solo",
+    "friend",
+    "date"
+   ],
+   "age_limit": null,
+   "summary": "폴란드 라디오 실험 스튜디오의 유산을 출발점으로 작품 110여 점을 모은 국제교류전입니다. 귀로 듣는 전시라 친구나 연인과 천천히 머물며 보기 좋습니다.",
+   "poster_url": "https://sema.seoul.go.kr/common/imgFileView?FILE_ID=1036448",
+   "featured_works": [],
+   "organizer": "서울시립 북서울미술관",
+   "organizer_type": "국공립",
+   "source_url": "https://sema.seoul.go.kr/kr/whatson/exhibition/detail?exNo=1597141",
+   "booking_url": null
+  },
+  {
+   "id": "e-sema-yomo-jomo-seulgi-lee",
+   "venue_id": "v-sel-sema-seosomun",
+   "title": "요모조모 이슬기",
+   "category": "전시",
+   "start_date": "2026-11-26",
+   "end_date": "2027-02-28",
+   "price": {
+    "base": 0,
+    "note": "무료"
+   },
+   "discounts": [],
+   "docent": {
+    "available": true,
+    "schedule": "매일 13:00 (전시실 입구 출발)"
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": null
+   },
+   "companions": [
+    "solo",
+    "friend",
+    "date",
+    "parent"
+   ],
+   "age_limit": null,
+   "summary": "1992년부터 프랑스를 기반으로 활동해 온 이슬기 작가의 작품 70여 점을 모은 개인전입니다. 무료이고 매일 오후 1시 도슨트가 있어 가볍게 들르기 좋습니다.",
+   "poster_url": "https://sema.seoul.go.kr/common/imgFileView?FILE_ID=1036637",
+   "featured_works": [],
+   "organizer": "서울시립미술관",
+   "organizer_type": "국공립",
+   "source_url": "https://sema.seoul.go.kr/kr/whatson/exhibition/detail?exNo=1596752&acadmyEeNo=0&evtNo=0&glolangType=KOR",
+   "booking_url": null
+  },
+  {
+   "id": "e-shm-jeong-won-yong",
+   "venue_id": "v-sel-seoul-history-museum",
+   "title": "기증유물 특별전 《사대부본색 정원용》",
+   "category": "전시",
+   "start_date": "2026-12-18",
+   "end_date": "2027-03-28",
+   "price": {
+    "base": 0,
+    "note": "무료"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": null
+   },
+   "companions": [
+    "solo",
+    "parent"
+   ],
+   "age_limit": null,
+   "summary": "기증받은 유물로 정원용이라는 인물과 사대부 집안의 삶을 들여다보는 특별전입니다. 무료라서 상설전과 묶어 반나절 코스로 잡기 좋습니다.",
+   "poster_url": null,
+   "featured_works": [],
+   "organizer": "서울역사박물관",
+   "organizer_type": "국공립",
+   "source_url": "https://news.seoul.go.kr/culture/archives/535568?listPage=1",
+   "booking_url": null
+  },
+  {
+   "id": "e-shm-permanent",
+   "venue_id": "v-sel-seoul-history-museum",
+   "title": "서울역사박물관 상설전시",
+   "category": "상설전시",
+   "start_date": null,
+   "end_date": null,
+   "price": {
+    "base": 0,
+    "note": "무료"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": null
+   },
+   "companions": [
+    "parent",
+    "kids",
+    "solo"
+   ],
+   "age_limit": null,
+   "summary": "조선 한양부터 현대 서울까지 도시가 변해 온 모습을 따라가는 상설 전시입니다. 광화문 바로 옆이라 도심 나들이 중 무료로 들르기 좋습니다.",
+   "poster_url": null,
+   "featured_works": [],
+   "organizer": "서울역사박물관",
+   "organizer_type": "국공립",
+   "source_url": "https://news.seoul.go.kr/culture/?p=91",
+   "booking_url": null
+  },
+  {
+   "id": "e-silhak-jeonui-yi-clan",
+   "venue_id": "v-ggi-silhak",
+   "title": "2026년 실학박물관 기증유물 특별전 《전의이씨 全義李氏 - 나라를 섬긴 가문의 삶과 유산》",
+   "category": "전시",
+   "start_date": "2026-11-19",
+   "end_date": "2027-03-01",
+   "price": {
+    "base": 0,
+    "note": "무료, 1층 기획전시실"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": null
+   },
+   "companions": [
+    "parent",
+    "solo"
+   ],
+   "age_limit": null,
+   "summary": "기증받은 유물로 전의이씨 가문이 나라를 섬기며 남긴 삶과 유산을 보여 주는 특별전입니다. 무료라 부모님과 남양주 나들이에 넣기 좋습니다.",
+   "poster_url": "https://silhak.ggcf.kr/storage/upload/2026/10/29/HNYM1YqEEaw5hwxDakZxxaJzGHHx4wWaHHEXPA1m.png",
+   "featured_works": [],
+   "organizer": "경기문화재단, 실학박물관",
+   "organizer_type": "국공립",
+   "source_url": "https://silhak.ggcf.kr/exhibitions/70",
+   "booking_url": null
+  },
+  {
+   "id": "e-suma-lee-young-il",
+   "venue_id": "v-ggi-suma",
+   "title": "《이영일》",
+   "category": "전시",
+   "start_date": "2026-11-26",
+   "end_date": "2027-03-07",
+   "price": {
+    "base": 4000,
+    "note": "성인 기준. 다자녀 가정 50% 할인"
+   },
+   "discounts": [
+    {
+     "type": "youth",
+     "label": "청소년(13~18세)",
+     "price": 2000,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "child",
+     "label": "어린이(7~12세)",
+     "price": 1000,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "senior",
+     "label": "만 65세 이상(내국인)",
+     "price": 0,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "child",
+     "label": "7세 미만",
+     "price": 0,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "resident",
+     "label": "수원시민·화성·오산시민",
+     "price": null,
+     "rate": 0.25,
+     "condition": "주소 확인 신분증"
+    },
+    {
+     "type": "disabled",
+     "label": "중증 장애인",
+     "price": 0,
+     "rate": null,
+     "condition": "동반 1인 포함"
+    },
+    {
+     "type": "veteran",
+     "label": "국가유공자 등",
+     "price": 0,
+     "rate": null,
+     "condition": "관련 증빙"
+    },
+    {
+     "type": "culture_day",
+     "label": "매주 수요일 문화가 있는 날·매달 마지막 수요일 경기도 문화의 날",
+     "price": 0,
+     "rate": null,
+     "condition": null
+    }
+   ],
+   "docent": {
+    "available": true,
+    "schedule": "14:00·16:00"
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": null
+   },
+   "companions": [
+    "solo",
+    "parent"
+   ],
+   "age_limit": null,
+   "summary": "근대 채색화가 이영일(1904–1983)의 작품 세계를 〈시골소녀〉 등 대표작으로 살피는 전시입니다. 매일 오후 두 차례 도슨트가 있습니다.",
+   "poster_url": "https://suma.suwon.go.kr/upfilePath/bd/EXHI_202611090706149650.jpg",
+   "featured_works": [
+    {
+     "title": "시골소녀",
+     "artist": "이영일",
+     "year": "1928",
+     "image_url": null
+    },
+    {
+     "title": "응추백로(鷹追白鷺)",
+     "artist": "이영일",
+     "year": "1929",
+     "image_url": null
+    }
+   ],
+   "organizer": "수원시립미술관",
+   "organizer_type": "국공립",
+   "source_url": "https://suma.suwon.go.kr/exhi/current_view.do?lang=ko&ge_idx=1273",
+   "booking_url": null
+  },
+  {
+   "id": "e-suma-lunch-concert-december",
+   "venue_id": "v-ggi-suma",
+   "title": "수원시립미술관 12월 문화가 있는 날 〈런치 콘서트〉 류수완 피아노",
+   "category": "공연",
+   "start_date": "2026-12-23",
+   "end_date": "2026-12-23",
+   "price": {
+    "base": 0,
+    "note": "무료, 12:20–13:00"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": null
+   },
+   "companions": [
+    "solo",
+    "friend"
+   ],
+   "age_limit": null,
+   "summary": "문화가 있는 날 점심시간에 피아니스트 류수완이 40분 동안 들려주는 무료 공연입니다. 같은 날 전시도 무료라 점심 산책 코스로 알맞습니다.",
+   "poster_url": "https://www.suwon.go.kr/common-upload/upload/culture/2026/12/3/4e9c8019-90c9-4b2b-a18c-7b55cc31c9b7.jpg",
+   "featured_works": [],
+   "organizer": "수원시",
+   "organizer_type": "국공립",
+   "source_url": "https://www.suwon.go.kr/culture/ingCultureView.do?ctrSeqNo=2202",
+   "booking_url": null
+  },
+  {
+   "id": "e-suma-winter-festival-2026",
+   "venue_id": "v-ggi-suma",
+   "title": "2026 SUMA 윈터 페스티벌",
+   "category": "공연",
+   "start_date": "2026-12-19",
+   "end_date": "2026-12-19",
+   "price": {
+    "base": 0,
+    "note": "무료, 14:00–15:00 행궁 로비"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": "뉴올리언스 스타일 재즈"
+   },
+   "companions": [
+    "parent",
+    "kids",
+    "date"
+   ],
+   "age_limit": null,
+   "summary": "조운과 친구들이 미술관 로비에서 뉴올리언스 재즈를 들려주는 연말 무료 공연입니다. 전시 관람과 묶어 주말 오후 일정으로 좋습니다.",
+   "poster_url": "https://www.suwon.go.kr/webcontent/ckeditor/2026/11/26/492ebfd4-750e-416f-9175-6429a58a9217.jpg",
+   "featured_works": [],
+   "organizer": "수원시립미술관",
+   "organizer_type": "국공립",
+   "source_url": "https://www.suwon.go.kr/culture/ingCultureView.do?ctrSeqNo=2195",
+   "booking_url": null
+  },
+  {
+   "id": "e-suma-yap-project-practicing-care",
+   "venue_id": "v-ggi-suma",
+   "title": "2026 얍-프로젝트 《돌봄 연습》",
+   "category": "전시",
+   "start_date": "2026-11-26",
+   "end_date": "2027-03-07",
+   "price": {
+    "base": 4000,
+    "note": "성인 기준. 다자녀 가정 50% 할인"
+   },
+   "discounts": [
+    {
+     "type": "youth",
+     "label": "청소년(13~18세)",
+     "price": 2000,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "child",
+     "label": "어린이(7~12세)",
+     "price": 1000,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "senior",
+     "label": "만 65세 이상(내국인)",
+     "price": 0,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "child",
+     "label": "7세 미만",
+     "price": 0,
+     "rate": null,
+     "condition": null
+    },
+    {
+     "type": "resident",
+     "label": "수원시민·화성·오산시민",
+     "price": null,
+     "rate": 0.25,
+     "condition": "주소 확인 신분증"
+    },
+    {
+     "type": "disabled",
+     "label": "중증 장애인",
+     "price": 0,
+     "rate": null,
+     "condition": "동반 1인 포함"
+    },
+    {
+     "type": "veteran",
+     "label": "국가유공자 등",
+     "price": 0,
+     "rate": null,
+     "condition": "관련 증빙"
+    },
+    {
+     "type": "culture_day",
+     "label": "매주 수요일 문화가 있는 날·매달 마지막 수요일 경기도 문화의 날",
+     "price": 0,
+     "rate": null,
+     "condition": null
+    }
+   ],
+   "docent": {
+    "available": true,
+    "schedule": "14:00·16:00"
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": "돌봄"
+   },
+   "companions": [
+    "solo",
+    "friend"
+   ],
+   "age_limit": null,
+   "summary": "수원시립미술관의 2026 얍-프로젝트 전시로, '돌봄'을 연습한다는 주제를 내걸었습니다. 수요일엔 무료라 화성행궁 산책과 함께 들르기 좋습니다.",
+   "poster_url": null,
+   "featured_works": [],
+   "organizer": "수원시(수원시립미술관)",
+   "organizer_type": "국공립",
+   "source_url": "https://www.suwon.go.kr/culture/ingCultureView.do?ctrSeqNo=2201",
+   "booking_url": null
+  },
+  {
+   "id": "e-tribowl-dori-samulnori-2026",
+   "venue_id": "v-ich-tribowl",
+   "title": "2026 도리 사물놀이",
+   "category": "공연",
+   "start_date": "2026-12-19",
+   "end_date": "2026-12-19",
+   "price": {
+    "base": 10000,
+    "note": "전석, 17:30"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": null
+   },
+   "companions": [
+    "parent",
+    "kids",
+    "friend"
+   ],
+   "age_limit": "만 5세 이상",
+   "summary": "송도 센트럴파크 옆 트라이보울에서 열리는 사물놀이 공연으로, 전석 1만 원입니다. 꽹과리와 장구 소리를 가까이서 들을 수 있어 아이에게 우리 가락을 소개하기 좋습니다.",
+   "poster_url": "https://ticketimage.interpark.com/Play/image/large/26/26015778_p.gif",
+   "featured_works": [],
+   "organizer": null,
+   "organizer_type": null,
+   "source_url": "https://nol.yanolja.com/ticket/products/26015778",
+   "booking_url": "https://nol.yanolja.com/ticket/products/26015778"
+  },
+  {
+   "id": "e-unjeong-lake-fireworks-2026",
+   "venue_id": "v-ggi-unjeong-lake-park",
+   "title": "2026 운정호수공원 불꽃축제(제8회, 다시, 빛)",
+   "category": "축제·행사",
+   "start_date": "2026-10-31",
+   "end_date": "2026-12-31",
+   "price": {
+    "base": 0,
+    "note": "무료. 불꽃쇼는 10.31. 하루, 불빛정원은 12.31.까지 매일 점등"
+   },
+   "discounts": [],
+   "docent": {
+    "available": null,
+    "schedule": null
+   },
+   "origin": {
+    "countries": [
+     "KR"
+    ],
+    "theme": null
+   },
+   "companions": [
+    "date",
+    "kids",
+    "parent",
+    "friend"
+   ],
+   "age_limit": null,
+   "summary": "10월 31일 불꽃쇼로 문을 연 파주시 겨울 빛 축제로, 호수 주변 불빛정원은 12월 31일까지 매일 저녁 불을 밝힙니다. 무료라 아이나 연인과 저녁 산책으로 들르기 좋습니다.",
+   "poster_url": "https://kfescdn.visitkorea.or.kr/kfes/upload/contents/db/5731ca2a-5bab-4148-94d2-556f59dd0a69_30.jpg",
+   "featured_works": [],
+   "organizer": "파주시(주관 파주문화재단)",
+   "organizer_type": "지자체",
+   "source_url": "https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?cmsCntntsId=2789700",
+   "booking_url": null
+  }
+ ]
+}

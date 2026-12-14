@@ -1,0 +1,15 @@
+{
+  "name": "nugulang",
+  "private": true,
+  "description": "누구랑 볼까 — 동행으로 찾는 수도권 문화예술",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build-catalog.mjs",
+    "test": "node --test tests/unit/*.test.mjs tests/ui/*.test.mjs",
+    "test:db": "bash tests/db/run-db-tests.sh",
+    "import:dry": "node scripts/import-weekly.mjs",
+    "serve": "python3 -m http.server 8080 -d web"
+  },
+  "devDependencies": { "jsdom": "^24.1.0" }
+}

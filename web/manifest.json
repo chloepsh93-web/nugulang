@@ -1,0 +1,12 @@
+{
+  "name": "누구랑 볼까",
+  "short_name": "누구랑볼까",
+  "description": "동행으로 찾는 수도권 전시·공연",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [{ "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
