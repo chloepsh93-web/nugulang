@@ -285,7 +285,7 @@ export function detail(item, cat, ctx, reviews, stats, me) {
           <div><dt>장소</dt><dd><a href="#/v/${esc(v.id)}">${esc(v.name)}</a> · ${esc(v.address ?? '')}</dd></div>
           <div><dt>운영</dt><dd>${esc(v.hours ?? '확인 필요')}${v.closed ? `<br><span class="muted">휴관 ${esc(v.closed)}</span>` : ''}</dd></div>
           ${item.age_limit ? `<div><dt>관람 연령</dt><dd>${esc(item.age_limit)}</dd></div>` : ''}
-          <div><dt>해설</dt><dd>${item.docent?.available ? esc(item.docent.schedule || '운영함') : item.docent?.available === false ? '없음' : '확인 필요'}</dd></div>
+          <div><dt>해설</dt><dd>${item.docent?.available ? esc(item.docent.schedule || '있어요') : item.docent?.available === false ? '없음' : '확인 필요'}</dd></div>
           <div><dt>작품 출신</dt><dd>${esc(o.label)}${o.countries.length ? ` <span class="muted">(${o.countries.map(countryName).map(esc).join(', ')})</span>` : ''}</dd></div>
           ${item.organizer ? `<div><dt>주최</dt><dd>${esc(item.organizer)}</dd></div>` : ''}
         </dl>
@@ -301,7 +301,7 @@ export function detail(item, cat, ctx, reviews, stats, me) {
     ${(item.discounts ?? []).length ? `<section class="block"><h2>할인·혜택</h2><table class="dc"><thead><tr><th>대상</th><th>가격</th><th>조건</th></tr></thead><tbody>
       <tr><td>일반(정가)</td><td>${formatWon(item.price?.base)}</td><td>${esc(item.price?.note ?? '')}</td></tr>
       ${item.discounts.map((d) => `<tr${bp.applied[0] === d ? ' class="mine"' : ''}><td>${esc(d.label)}</td><td>${d.price != null ? formatWon(d.price) : d.rate != null ? `${Math.round(d.rate * 100)}% 할인 (${formatWon(discountedPrice(item.price?.base, d))})` : '-'}</td><td>${esc(d.condition ?? '')}</td></tr>`).join('')}
-    </tbody></table><p class="muted small">현장 증빙이 필요할 수 있어요. 최종 금액은 공식 안내를 따라 주세요.</p></section>` : ''}
+    </tbody></table><p class="muted small">할인을 받으려면 현장에서 증명서나 카드를 보여 달라고 할 수 있어요. 최종 금액은 공식 안내를 따라 주세요.</p></section>` : ''}
 
     ${(item.featured_works ?? []).length ? `<section class="block"><h2>대표 작품</h2><ul class="works">${item.featured_works.map((w) => { const img = safeUrl(w.image_url); return `<li>${img ? `<img src="${esc(img)}" alt="${esc(w.title)}" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error>` : ''}<b>${esc(w.title)}</b><span>${esc([w.artist, w.year].filter(Boolean).join(', '))}</span></li>`; }).join('')}</ul>
       <p class="muted small">작품 이미지는 주최 기관 페이지의 원본을 링크로 보여 줘요.</p></section>` : ''}
@@ -511,7 +511,7 @@ export function dataPage(cat) {
 }
 
 export function privacy() {
-  const contact = CONFIG.CONTACT_EMAIL ? esc(CONFIG.CONTACT_EMAIL) : '(운영자 이메일 — 배포 전 입력)';
+  const contact = CONFIG.CONTACT_EMAIL ? esc(CONFIG.CONTACT_EMAIL) : '문의 창구를 준비하고 있어요';
   return `<section class="wrap narrow prose"><h1 class="page-title">개인정보처리방침</h1>
   <p>누구랑 볼까(이하 "서비스")는 개인정보 보호법에 따라 이용자의 개인정보를 보호하고, 관련 고충을 신속하게 처리하기 위해 다음과 같이 처리방침을 둡니다. 시행일: 2026년 12월.</p>
   <h2>1. 처리하는 항목과 목적</h2>
