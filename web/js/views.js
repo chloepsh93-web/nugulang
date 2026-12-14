@@ -5,7 +5,7 @@ import {
   esc, safeUrl, hostOf, REVIEW_TAGS, CROWD, discountedPrice, formatDate, weekday,
   HOME_TABS, inTab, PLACE_ORIGINS, distanceKm, formatKm, benefitChips, tasteProfile,
 } from './core.js';
-import { companionArt, heroArt, placeholderArt, logoMark } from './illust.js';
+import { companionArt, heroArt } from './illust.js';
 import { CONFIG, isLiveMode } from './config.js';
 
 export const DISTRICTS = {
@@ -19,21 +19,22 @@ const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 const fitLevel = (s) => (s >= 75 ? { t: '잘 맞아요', c: 'good' } : s >= 55 ? { t: '괜찮아요', c: 'ok' } : { t: '덜 맞아요', c: 'low' });
 
 export function header(user, route, who = null) {
-  const on = (r) => (route === r ? ' aria-current="page"' : '');
   const w = COMPANIONS.find((c) => c.id === who);
   return `<header class="top"><div class="wrap top-in">
-    <a class="logo" href="#/">${logoMark}<span>누구랑 볼까</span></a>
-    <a class="who-chip${w ? ' on' : ''}" href="#/who" aria-label="동행 바꾸기, 지금은 ${w ? w.label : '정하지 않음'}">${w ? `${companionArt(w.id, '')}<span>${w.label}</span>` : '<span>누구랑?</span>'}</a>
-    <nav class="nav" aria-label="주 메뉴">
-      <a href="#/explore"${on('explore')}>둘러보기</a>
-      <a href="#/saved"${on('saved')}>가고싶어요</a>
-      <a href="#/me"${on('me')}>${user ? esc(user.nickname) : '로그인'}</a>
-    </nav></div></header>`;
+    <a class="logo" href="#/" aria-label="누구랑 볼까 홈">누구랑 <span class="hl">볼까</span></a>
+    ${route === 'who' ? '' : `<a class="who-chip${w ? ' on' : ''}" href="#/who" aria-label="동행 바꾸기, 지금은 ${w ? w.label : '정하지 않음'}"><b>${w ? w.label : '누구랑?'}</b><span>${w ? '바꾸기' : '고르기'}</span></a>`}
+  </div></header>`;
+}
+
+// 아래 탭: 글자만, 네 개. 한 화면에 한 일만 하도록 메뉴는 여기 한 곳에만 둔다.
+export function tabbar(route, user) {
+  const tabs = [['home', '#/', '홈'], ['explore', '#/explore', '찾기'], ['saved', '#/saved', '가고싶어요'], ['me', '#/me', user ? '내 정보' : '내 정보']];
+  return `<nav class="tabbar" aria-label="주 메뉴"><div class="tabbar-in">${tabs.map(([r, h, l]) => `<a href="${h}"${route === r ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</div></nav>`;
 }
 
 export function footer(collectedAt, source) {
   return `<footer class="foot"><div class="wrap">
-    <p class="foot-brand">${logoMark}<b>누구랑 볼까</b> · 동행으로 찾는 수도권 문화예술</p>
+    <p class="foot-brand"><b>누구랑 볼까</b> · 동행으로 찾는 수도권 문화예술</p>
     <p>전시·공연 정보와 포스터는 각 주최 기관의 공식 자료를 원본 링크로 보여 줍니다. 이미지 저작권은 각 기관에 있어요.</p>
     <p>데이터 기준일 ${esc(collectedAt ?? '-')}${source === 'demo' ? ' · 체험판' : ''} · <a href="#/data">공개 데이터</a> · <a href="#/about">서비스 소개</a> · <a href="#/org">기관 담당자</a> · <a href="#/privacy">개인정보처리방침</a> · <a href="#/terms">이용약관</a></p>
   </div></footer>`;
@@ -46,14 +47,21 @@ export function demoBanner() {
 
 // ---------- 첫 화면: 누구랑 볼까? ----------
 // 넷플릭스 프로필 선택처럼 '오늘의 동행'을 먼저 고르게 한다. 고른 값은 기기에 남고 추천·상세 화면이 함께 바뀐다.
+const WHO_DESC = {
+  solo: '조용히 오래 머물 수 있는 곳',
+  parent: '앉아 쉬고 해설을 들을 수 있는 곳',
+  friend: '보고 나서 이야기 나누기 좋은 곳',
+  date: '분위기 좋고 저녁까지 이어지는 곳',
+  kids: '수유실과 유모차 길이 있는 곳',
+};
 export function who(current, next = '#/') {
   return `<section class="who-screen"><div class="wrap">
     <p class="eyebrow">서울 · 인천 · 경기 전시와 공연</p>
-    <h1>오늘은 <span class="hl">누구랑</span> 볼까?</h1>
-    <p class="lead">같이 가는 사람을 고르면 편의시설, 관람 연령, 다녀온 사람들의 후기를 따져 맞는 곳부터 보여 드려요. 언제든 위쪽에서 바꿀 수 있어요.</p>
+    <h1>오늘은 <span class="hl">누구랑</span> 볼까요?</h1>
+    <p class="lead">고르면 그 사람과 가기 좋은 곳부터 보여 드려요.</p>
     <div class="who-grid">
       ${COMPANIONS.map((c) => `<button type="button" class="who-card${current === c.id ? ' on' : ''}" data-who="${c.id}" data-next="${esc(next)}" aria-pressed="${current === c.id}">
-        ${companionArt(c.id, c.label)}<b>${c.label}</b><span>${c.phrase}</span></button>`).join('')}
+        ${companionArt(c.id, '')}<span class="who-txt"><b>${c.label}</b><span>${WHO_DESC[c.id]}</span></span>${current === c.id ? '<span class="who-on">✓ 선택됨</span>' : ''}</button>`).join('')}
     </div>
     <button type="button" class="link-btn" data-who="skip" data-next="${esc(next)}">정하지 않고 둘러볼게요</button>
   </div></section>`;
@@ -100,15 +108,15 @@ export function home(cat, ctx) {
         </div>
       </details>
       <h1>${w ? `<span class="hl">${w.label}</span> 가기 좋은 곳` : `오늘은 <span class="hl">누구랑</span> 볼까?`}</h1>
-      <p class="lead">${w ? `${esc(w.phrase)} 편의시설과 관람 연령, 다녀온 분들의 후기를 따져 맞는 순서로 골랐어요.` : '동행을 고르면 맞는 곳부터 보여 드려요.'} <a href="#/who">${w ? '동행 바꾸기' : '동행 고르기'}</a></p>
+      <p class="lead">${w ? '편의시설, 관람 연령, 다녀온 분들의 후기를 따져 맞는 순서로 골랐어요.' : '동행을 고르면 맞는 곳부터 보여 드려요.'}</p>
     </div>
-    <div class="home-art">${w ? companionArt(w.id, w.label) : heroArt()}</div>
+    <div class="home-art${w ? ' small' : ''}">${w ? companionArt(w.id, '') : heroArt()}</div>
   </div></section>
   <nav class="wrap tabs" aria-label="분야">
     ${HOME_TABS.map((t) => `<a href="${tabHref(t.id)}"${t.id === tab ? ' aria-current="page"' : ''}>${t.label}</a>`).join('')}
   </nav>
   ${picks.length ? `<section class="wrap shelf"><div class="shelf-head"><div><h2>${w ? `${w.label} 볼 만한 곳` : '지금 볼 만한 곳'}</h2><p>${pl.mode === 'region' && pickPool !== live ? `${esc(pl.label)}에서 ` : ''}${w ? '잘 맞는 순서예요' : '가까운 순서예요'}</p></div><a class="more" href="#/explore?${w ? `with=${w.id}&` : ''}status=now${tabExplore}">모두 보기</a></div>
-    <div class="row-scroll big">${picks.map((i) => card(i, cat, ctx, { big: true, km: dist(i) })).join('')}</div></section>` : empty('이 분야는 지금 열린 곳이 없어요', '다른 탭을 눌러 보세요.')}
+    <div class="cards picks">${picks.slice(0, 5).map((i) => card(i, cat, ctx, { big: true, km: dist(i) })).join('')}</div></section>` : empty('이 분야는 지금 열린 곳이 없어요', '다른 탭을 눌러 보세요.')}
   ${nearList.length ? `<section class="wrap near"><div class="shelf-head"><div><h2>가까운 곳</h2><p>${esc(pl.originLabel)}에서 직선거리 기준이에요</p></div></div>
     <ol class="near-list">${nearList.map((i) => { const v = vOf(i); const bp = bestPrice(i, ctx.profile, ctx.date); return `<li><a href="#/e/${esc(i.id)}">
       <span class="near-km">약 ${formatKm(dist(i))}</span>
@@ -123,29 +131,29 @@ export function home(cat, ctx) {
   ${shelf('지갑 걱정 없이', '입장료가 없는 전시와 행사', free, cat, ctx, '#/explore?free=1')}
   ${shelf('곧 열려요', '가고싶어요로 담아 두세요', upcoming, cat, ctx, '#/explore?status=upcoming')}
   <section class="wrap why">
-    <h2>티켓 판매 앱과 무엇이 다른가요</h2>
-    <div class="why-grid">
-      <div><b>동행 기준 추천</b><p>아이와 가면 수유실과 관람 연령을, 부모님과 가면 휠체어와 해설을 먼저 봐요. 추천 이유를 함께 보여 드려요.</p></div>
-      <div><b>내 혜택가 계산</b><p>나이, 거주지, 문화누리카드, 문화가 있는 날까지 반영해 내가 실제로 낼 금액을 알려 드려요.</p></div>
-      <div><b>판매가 아닌 정보</b><p>무료 전시와 상설전시, 지자체 행사까지 함께 다뤄요. 모은 정보는 누구나 쓸 수 있게 공개해요.</p></div>
-    </div>
+    <h2>티켓 앱과 다른 점</h2>
+    <dl class="why-list">
+      <div><dt>동행 기준</dt><dd>아이와 가면 수유실과 관람 연령을, 부모님과 가면 휠체어와 해설을 먼저 봐요. 왜 맞는지도 함께 적어요.</dd></div>
+      <div><dt>내 혜택가</dt><dd>나이, 사는 곳, 문화누리카드, 문화가 있는 날까지 넣어 실제로 낼 금액을 알려 드려요.</dd></div>
+      <div><dt>팔지 않는 정보</dt><dd>무료 전시와 상설전시, 지자체 행사까지 다루고, 모은 정보는 누구나 쓰게 공개해요.</dd></div>
+    </dl>
   </section>`;
 }
 
 function shelf(title, sub, items, cat, ctx, more) {
   if (!items.length) return '';
   return `<section class="wrap shelf"><div class="shelf-head"><div><h2>${title}</h2><p>${sub}</p></div><a href="${more}" class="more">모두 보기</a></div>
-    <div class="row-scroll">${items.map((i) => card(i, cat, ctx, { compact: true })).join('')}</div></section>`;
+    <div class="cards">${items.slice(0, 3).map((i) => card(i, cat, ctx, { compact: true })).join('')}</div></section>`;
 }
 
 // ---------- 카드 ----------
 export function poster(item, cls = 'poster') {
   const url = safeUrl(item.poster_url);
-  const ph = placeholderArt(item.category);
-  if (!url) return `<div class="${cls}">${ph}</div>`;
-  return `<div class="${cls}"><img src="${esc(url)}" alt="${esc(item.title)} 포스터" loading="lazy" referrerpolicy="no-referrer" data-fallback>${ph}</div>`;
+  if (!url) return '';
+  return `<div class="${cls}"><img src="${esc(url)}" alt="${esc(item.title)} 포스터" loading="lazy" referrerpolicy="no-referrer" data-fallback></div>`;
 }
 
+// 작품 캡션 라벨: 상태·분야 → 제목 → 장소·기간 → 가격 → 동행 적합도. 포스터가 있으면 작은 액자로 곁들인다.
 export function card(item, cat, ctx, opt = {}) {
   const v = cat.venuesById[item.venue_id];
   const st = eventStatus(item, ctx.today);
@@ -155,17 +163,17 @@ export function card(item, cat, ctx, opt = {}) {
   const saved = ctx.saved?.includes(item.id);
   return `<article class="card${opt.compact ? ' compact' : ''}${opt.big ? ' big' : ''}">
     <a href="#/e/${esc(item.id)}" class="card-link" aria-label="${esc(item.title)} 자세히">
-      ${poster(item)}
       <div class="card-body">
-        <div class="badges"><span class="badge st-${st.key}">${esc(st.label)}</span><span class="badge">${esc(item.category)}</span>${item.docent?.available ? '<span class="badge">해설</span>' : ''}</div>
+        <p class="kicker"><span class="st st-${st.key}">${esc(st.label)}</span> · ${esc(item.category)}${item.docent?.available ? ' · 해설' : ''}</p>
         <h3>${esc(item.title)}</h3>
         <p class="meta">${esc(v.name)} · ${esc(v.region)} ${esc(v.district ?? '')}${opt.km != null ? ` · 약 ${formatKm(opt.km)}` : ''}</p>
         <p class="meta">${esc(formatPeriod(item))}</p>
         <p class="price">${bp.applied.length ? `<s>${formatWon(bp.base)}</s> ` : ''}<b>${formatWon(bp.price)}</b>${bp.applied.length ? ` <span class="why-price">${esc(bp.applied[0].label)}</span>` : ''}</p>
         ${fit ? `<p class="fit fit-${lv.c}"><b>${companionLabel(ctx.companion)} ${lv.t}</b>${fit.reasons.length ? ' · ' + fit.reasons.map(esc).join(', ') : ''}${fit.warnings.length ? `<span class="warn"> · ${fit.warnings.map(esc).join(', ')}</span>` : ''}</p>` : ''}
       </div>
+      ${opt.compact ? '' : poster(item)}
     </a>
-    <button class="save${saved ? ' on' : ''}" data-save="${esc(item.id)}" aria-pressed="${saved}" aria-label="${saved ? '가고싶어요 해제' : '가고싶어요'}">${saved ? '♥' : '♡'}</button>
+    <button class="save${saved ? ' on' : ''}" data-save="${esc(item.id)}" aria-pressed="${saved}" aria-label="${saved ? `${esc(item.title)} 가고싶어요 해제` : `${esc(item.title)} 가고싶어요에 담기`}">${saved ? '✓ 담음' : '가고싶어요'}</button>
   </article>`;
 }
 
@@ -184,11 +192,11 @@ export function explore(cat, ctx, f, results) {
     <form class="search" data-form="search" role="search">
       <label class="sr-only" for="q">검색</label>
       <input id="q" name="q" type="search" placeholder="전시명, 작가, 장소, 동네" value="${esc(f.q ?? '')}" autocomplete="off">
-      <button class="btn">찾기</button>
+      <button class="btn ghost">찾기</button>
     </form>
     ${myConditions(ctx)}
     <details class="filters"${ctx.openFilters ? ' open' : ''}>
-      <summary>조건 ${active.length ? `<span class="count">${active.length}</span>` : ''} <span class="sum-txt">${active.map(esc).join(' · ') || '지역, 장르, 작품 출신, 가격'}</span></summary>
+      <summary>조건${active.length ? ` <span class="count">${active.length}개</span>` : ''} <span class="sum-txt">${active.map(esc).join(' · ') || '지역, 장르, 작품 출신, 가격'}</span></summary>
       <form data-form="filters" class="filter-grid">
         <fieldset><legend>지역</legend>${REGIONS.map((r) => `<label class="ck"><input type="checkbox" name="region" value="${r}"${sel(f.regions, r)}>${r}</label>`).join('')}</fieldset>
         <fieldset><legend>장르</legend>${CATEGORIES.map((c) => `<label class="ck"><input type="checkbox" name="cat" value="${c}"${sel(f.categories, c)}>${c}</label>`).join('')}</fieldset>
@@ -207,7 +215,7 @@ export function explore(cat, ctx, f, results) {
     </details>
     <div class="result-head"><p><b>${results.length}</b>곳</p>
       <label class="sort">정렬 <select data-sort>${Object.entries(SORTS).map(([k, l]) => `<option value="${k}"${ctx.sort === k ? ' selected' : ''}${k === 'fit' && !f.companion ? ' disabled' : ''}>${l}</option>`).join('')}</select></label></div>
-    ${results.length ? `<div class="grid">${results.map((r) => card(r.it, cat, ctx)).join('')}</div>` : empty('조건에 맞는 곳이 없어요', '조건을 하나씩 풀어 보세요.', `<a class="btn" href="#/explore">조건 초기화</a>`)}
+    ${results.length ? `<div class="cards">${results.map((r) => card(r.it, cat, ctx)).join('')}</div>` : empty('조건에 맞는 곳이 없어요', '조건을 하나씩 풀어 보세요.', `<a class="btn" href="#/explore">조건 초기화</a>`)}
   </section>`;
 }
 
@@ -243,16 +251,29 @@ export function detail(item, cat, ctx, reviews, stats, me) {
   const mapUrl = `https://map.naver.com/p/search/${encodeURIComponent(v.name)}`;
   const mine = reviews.find((r) => r.is_mine);
   const fits = COMPANIONS.map((c) => ({ c, f: companionFit(item, v, c.id, stats) }));
+  const share = `<button class="btn primary" data-share="${esc(item.id)}">같이 가자고 보내기</button>`;
+  const second = book ? `<a class="btn ghost" href="${esc(book)}" target="_blank" rel="noopener">예매</a>` : src ? `<a class="btn ghost" href="${esc(src)}" target="_blank" rel="noopener">공식 안내</a>` : '';
   return `<article class="wrap detail">
     <button type="button" class="back" data-back>← 목록으로</button>
     <div class="detail-top">
-      <div class="detail-poster">${poster(item, 'poster big')}
-        ${item.poster_url ? `<p class="credit">이미지 출처: ${esc(item.organizer ?? v.name)}${src ? ` · <a href="${esc(src)}" target="_blank" rel="noopener">원본 페이지</a>` : ''}</p>` : ''}
-      </div>
+      ${item.poster_url ? `<div class="detail-poster">${poster(item, 'poster big')}
+        <p class="credit">이미지 출처: ${esc(item.organizer ?? v.name)}${src ? ` · <a href="${esc(src)}" target="_blank" rel="noopener">원본 페이지</a>` : ''}</p></div>` : ''}
       <div class="detail-info">
-        <div class="badges"><span class="badge st-${st.key}">${esc(st.label)}</span><span class="badge">${esc(item.category)}</span>${item.organizer_type ? `<span class="badge">${esc(item.organizer_type)}</span>` : ''}</div>
+        <p class="kicker"><span class="st st-${st.key}">${esc(st.label)}</span> · ${esc(item.category)}${item.organizer_type ? ` · ${esc(item.organizer_type)}` : ''}</p>
         <h1>${esc(item.title)}</h1>
         <p class="summary">${esc(item.summary ?? '')}</p>
+        ${myFit ? `<div class="my-fit fit-${fitLevel(myFit.score).c}">${companionArt(ctx.companion, '')}<p><b>${companionLabel(ctx.companion)} ${fitLevel(myFit.score).t}</b>${myFit.reasons.length ? `<span>${myFit.reasons.map(esc).join(', ')}</span>` : ''}${myFit.warnings.length ? `<span class="warn">${myFit.warnings.map(esc).join(', ')}</span>` : ''}</p></div>` : `<p class="my-fit none"><a href="#/who?next=${encodeURIComponent('#/e/' + item.id)}">누구랑 가는지 고르면</a> 맞는지 알려 드려요.</p>`}
+        <div class="price-box">
+          <p class="pb-label">내 혜택가</p>
+          <p class="pb-price">${bp.applied.length ? `<s>${formatWon(bp.base)}</s> ` : ''}<b>${formatWon(bp.price)}</b></p>
+          <p class="pb-why">${bp.unknown ? '가격은 공식 페이지에서 확인해 주세요.' : bp.applied.length ? `${esc(bp.applied[0].label)} 적용${bp.applied[0].condition ? ` · ${esc(bp.applied[0].condition)}` : ''}` : bp.free ? '누구나 무료예요.' : '적용되는 할인이 없어요.'} <a href="#/me?edit=benefit">조건 바꾸기</a></p>
+          ${chips.length ? `<ul class="benefit-chips" aria-label="혜택">${chips.map((c) => `<li class="bchip${c.on ? ' on' : ''}">${esc(c.label)}${c.on ? ' <small>내 조건에 해당</small>' : ''}</li>`).join('')}</ul>` : ''}
+        </div>
+        <div class="main-actions">
+          <button class="act${saved ? ' on' : ''}" data-save="${esc(item.id)}" aria-pressed="${saved}">${saved ? '✓ ' : ''}가고싶어요</button>
+          <button class="act${visited ? ' on' : ''}" data-visited="${esc(item.id)}" aria-pressed="${visited}">${visited ? '✓ ' : ''}다녀왔어요</button>
+          <a class="act" href="${me ? `#/review/${esc(item.id)}` : `#/login?next=${encodeURIComponent('#/review/' + item.id)}`}">${mine ? '내 후기' : '후기'}${stats?.total ? ` ${stats.total}` : ''}</a>
+        </div>
         <dl class="facts">
           <div><dt>기간</dt><dd>${esc(formatPeriod(item))}</dd></div>
           <div><dt>장소</dt><dd><a href="#/v/${esc(v.id)}">${esc(v.name)}</a> · ${esc(v.address ?? '')}</dd></div>
@@ -262,24 +283,7 @@ export function detail(item, cat, ctx, reviews, stats, me) {
           <div><dt>작품 출신</dt><dd>${esc(o.label)}${o.countries.length ? ` <span class="muted">(${o.countries.map(countryName).map(esc).join(', ')})</span>` : ''}</dd></div>
           ${item.organizer ? `<div><dt>주최</dt><dd>${esc(item.organizer)}</dd></div>` : ''}
         </dl>
-        ${myFit ? `<p class="my-fit fit-${fitLevel(myFit.score).c}">${companionArt(ctx.companion, '')}<span><b>${companionLabel(ctx.companion)} ${fitLevel(myFit.score).t}</b>${myFit.reasons.length ? ` · ${myFit.reasons.map(esc).join(', ')}` : ''}${myFit.warnings.length ? `<span class="warn"> · ${myFit.warnings.map(esc).join(', ')}</span>` : ''}</span></p>` : ''}
-        <div class="main-actions">
-          <button class="act${saved ? ' on' : ''}" data-save="${esc(item.id)}" aria-pressed="${saved}"><span aria-hidden="true">${saved ? '♥' : '♡'}</span>가고싶어요</button>
-          <button class="act${visited ? ' on' : ''}" data-visited="${esc(item.id)}" aria-pressed="${visited}"><span aria-hidden="true">${visited ? '✓' : '○'}</span>다녀왔어요</button>
-          <a class="act" href="${me ? `#/review/${esc(item.id)}` : `#/login?next=${encodeURIComponent('#/review/' + item.id)}`}"><span aria-hidden="true">✎</span>${mine ? '내 후기' : '후기'}${stats?.total ? ` ${stats.total}` : ''}</a>
-        </div>
-        <div class="price-box">
-          ${chips.length ? `<p class="pb-label">내 혜택</p><ul class="benefit-chips">${chips.map((c) => `<li class="bchip${c.on ? ' on' : ''}">${c.on ? '<span aria-hidden="true">✓ </span>' : ''}${esc(c.label)}${c.on ? '<span class="sr-only"> (해당)</span>' : ''}</li>`).join('')}</ul>` : ''}
-          <p class="pb-label">내 혜택가</p>
-          <p class="pb-price">${bp.applied.length ? `<s>${formatWon(bp.base)}</s> ` : ''}<b>${formatWon(bp.price)}</b></p>
-          <p class="pb-why">${bp.unknown ? '가격은 공식 페이지에서 확인해 주세요.' : bp.applied.length ? `${esc(bp.applied[0].label)} 적용${bp.applied[0].condition ? ` · ${esc(bp.applied[0].condition)}` : ''}` : bp.free ? '누구나 무료예요.' : '적용되는 할인이 없어요.'} <a href="#/me?edit=benefit">조건 바꾸기</a></p>
-          <div class="actions">
-            ${book ? `<a class="btn" href="${esc(book)}" target="_blank" rel="noopener">예매·예약 페이지</a>` : ''}
-            ${src ? `<a class="btn ghost" href="${esc(src)}" target="_blank" rel="noopener">공식 안내</a>` : ''}
-            <button class="btn ghost" data-share="${esc(item.id)}">공유</button>
-            <button class="btn ghost" data-ics="${esc(item.id)}">캘린더에 담기</button>
-          </div>
-        </div>
+        <div class="actions">${book && src ? `<a class="btn ghost" href="${esc(src)}" target="_blank" rel="noopener">공식 안내</a>` : ''}<button class="btn ghost" data-ics="${esc(item.id)}">캘린더에 담기</button></div>
       </div>
     </div>
 
@@ -303,15 +307,34 @@ export function detail(item, cat, ctx, reviews, stats, me) {
     </section>
 
     <section class="block" id="reviews"><div class="shelf-head"><div><h2>다녀온 사람들 ${stats?.total ? `<span class="muted">${stats.total}건 · ★ ${stats.rating}</span>` : ''}</h2><p>누구와 갔는지 함께 남겨요</p></div>
-      ${me ? `<a class="btn" href="#/review/${esc(item.id)}">${mine ? '내 후기 고치기' : '후기 쓰기'}</a>` : `<a class="btn" href="#/login?next=${encodeURIComponent('#/review/' + item.id)}">로그인하고 후기 쓰기</a>`}</div>
+      ${me ? `<a class="btn ghost" href="#/review/${esc(item.id)}">${mine ? '내 후기 고치기' : '후기 쓰기'}</a>` : `<a class="btn ghost" href="#/login?next=${encodeURIComponent('#/review/' + item.id)}">로그인하고 후기 쓰기</a>`}</div>
       ${stats?.total ? `<div class="who-bars">${COMPANIONS.map((c) => { const n = stats.by?.[c.id] ?? 0; return `<div><span>${c.label}</span><span class="bar"><i style="width:${Math.round((n / stats.total) * 100)}%"></i></span><span>${n}</span></div>`; }).join('')}</div>` : ''}
       ${reviews.length ? `<ul class="reviews">${reviews.map(reviewItem).join('')}</ul>` : empty('아직 후기가 없어요', '다녀오셨다면 첫 후기를 남겨 주세요. 누구와 갔는지가 다음 사람에게 큰 도움이 돼요.')}
     </section>
+    <div class="cta-bar"><div class="cta-in">${share}${second}</div></div>
   </article>`;
 }
 
+// 공유용 입장권. 관람 인쇄물 문법(절취선·도장)으로 만든 카드.
+export function ticket(item, cat, ctx) {
+  const v = cat.venuesById[item.venue_id];
+  const bp = bestPrice(item, ctx.profile, ctx.date);
+  const w = COMPANIONS.find((c) => c.id === ctx.companion);
+  return `<div class="ticket">
+    <div class="t-main">
+      <p class="t-kicker">누구랑 볼까 · 관람권</p>
+      <h2 id="mtitle">${esc(item.title)}</h2>
+      <dl><div><dt>함께</dt><dd>${w ? esc(w.label) : '누구든'}</dd></div>
+      <div><dt>장소</dt><dd>${esc(v.name)}</dd></div>
+      <div><dt>기간</dt><dd>${esc(formatPeriod(item))}</dd></div>
+      <div><dt>내 혜택가</dt><dd>${formatWon(bp.price)}</dd></div></dl>
+    </div>
+    <div class="t-stub"><span class="hl">같이 갈래요?</span></div>
+  </div>`;
+}
+
 function reviewItem(r) {
-  return `<li class="review"><div class="rv-head"><b>${esc(r.nickname ?? '관람객')}</b><span class="badge">${esc(companionLabel(r.companion))}</span><span class="stars" aria-label="별점 ${r.rating}점">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span><span class="muted small">${esc((r.created_at ?? '').slice(0, 10))}</span></div>
+  return `<li class="review"><div class="rv-head"><b>${esc(r.nickname ?? '관람객')}</b><span class="rv-who">${esc(companionLabel(r.companion))}</span><span class="stars" aria-label="별점 ${r.rating}점">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span><span class="muted small">${esc((r.created_at ?? '').slice(0, 10))}</span></div>
     <p>${esc(r.body)}</p>
     <p class="rv-tags">${r.crowd ? `<span class="am">${CROWD[r.crowd]}</span>` : ''}${r.stay_minutes ? `<span class="am">${r.stay_minutes}분 머묾</span>` : ''}${(r.tags ?? []).map((t) => `<span class="am">${esc(t)}</span>`).join('')}</p>
     ${r.is_mine ? '' : `<button class="link small" data-report="${esc(r.id)}">신고</button>`}</li>`;
@@ -367,7 +390,7 @@ export function me(user, profile, date, myRevs, cat, prefs, visited = []) {
       ${tp.total ? `<p class="muted small">다녀왔어요로 남긴 ${tp.total}곳 기준이에요. 이 기기에만 저장돼요.</p>
       <div class="taste-bars">${tp.kinds.map((k) => `<div><span>${k.label}</span><span class="bar"><i style="width:${k.pct}%"></i></span><b>${k.pct}%</b></div>`).join('')}</div>
       ${tp.who.length ? `<p>주로 <b>${tp.who.map((c) => `${esc(c.label)} ${c.pct}%`).join(', ')}</b> 다녀왔어요.</p>` : ''}
-      <h3>최근 다녀온 곳</h3><ul class="list">${tp.recent.map((r) => `<li><a href="#/e/${esc(r.id)}">${esc(r.item.title)}</a>${r.companion ? ` · ${esc(companionLabel(r.companion))}` : ''}${r.date ? ` · <span class="muted">${esc(r.date)}</span>` : ''}</li>`).join('')}</ul>`
+      <h3>최근 다녀온 곳</h3><ul class="stubs">${tp.recent.map((r) => `<li><a href="#/e/${esc(r.id)}">${esc(r.item.title)}</a>${r.companion ? ` · ${esc(companionLabel(r.companion))}` : ''}${r.date ? ` · <span class="muted">${esc(r.date)}</span>` : ''}</li>`).join('')}</ul>`
       : '<p class="muted">상세 화면에서 다녀왔어요를 누르면 전시·공연·축제 비율과 누구와 다녔는지가 여기 쌓여요.</p>'}
     </div>
     <form data-form="benefit" class="stack card-box" id="benefit">
@@ -395,7 +418,7 @@ export function me(user, profile, date, myRevs, cat, prefs, visited = []) {
       <h3>내가 쓴 후기 ${myRevs.length}건</h3>
       ${myRevs.length ? `<ul class="list">${myRevs.map((r) => { const it = cat.itemsById[r.event_id]; return `<li><a href="#/e/${esc(r.event_id)}">${esc(it?.title ?? '종료된 항목')}</a> · ${esc(companionLabel(r.companion))} · ${'★'.repeat(r.rating)}</li>`; }).join('')}</ul>` : '<p class="muted">아직 없어요.</p>'}
       <div class="actions"><button class="btn ghost" data-logout>로그아웃</button><button class="btn ghost danger" data-withdraw>탈퇴</button></div>
-    </div>` : `<div class="card-box"><p>후기를 쓰려면 로그인해 주세요.</p><a class="btn" href="#/login">로그인</a></div>`}
+    </div>` : `<div class="card-box"><p>후기를 쓰려면 로그인해 주세요.</p><a class="btn ghost" href="#/login">로그인</a></div>`}
   </section>`;
 }
 
@@ -405,7 +428,7 @@ export function savedPage(cat, ctx) {
   const gone = ctx.saved.length - items.length;
   return `<section class="wrap"><h1 class="page-title">가고싶어요</h1>
     ${gone ? `<p class="muted">끝났거나 내려간 항목 ${gone}건은 목록에서 뺐어요.</p>` : ''}
-    ${items.length ? `<div class="grid">${items.map((i) => card(i, cat, ctx)).join('')}</div>` : empty('아직 담은 곳이 없어요', '마음에 드는 전시에 ♡ 가고싶어요를 눌러 두면 여기 모여요.', '<a class="btn" href="#/explore">둘러보기</a>')}
+    ${items.length ? `<div class="cards">${items.map((i) => card(i, cat, ctx)).join('')}</div>` : empty('아직 담은 곳이 없어요', '마음에 드는 곳에서 가고싶어요를 눌러 두면 여기 모여요.', '<a class="btn" href="#/explore">둘러보기</a>')}
   </section>`;
 }
 
@@ -420,7 +443,7 @@ export function venuePage(v, cat, ctx) {
     <p class="amen">${Object.entries(AMENITIES).map(([k, l]) => v.amenities?.[k] === true ? `<span class="am">${l}</span>` : '').join('')}</p>
     <div class="actions"><a class="btn ghost" href="https://map.naver.com/p/search/${encodeURIComponent(v.name)}" target="_blank" rel="noopener">네이버 지도</a>${home ? `<a class="btn ghost" href="${esc(home)}" target="_blank" rel="noopener">공식 사이트</a>` : ''}</div>
     <h2>지금 볼 수 있는 것 ${items.length}</h2>
-    <div class="grid">${items.map((i) => card(i, cat, ctx)).join('')}</div></section>`;
+    <div class="cards">${items.map((i) => card(i, cat, ctx)).join('')}</div></section>`;
 }
 
 // ---------- 기관 ----------

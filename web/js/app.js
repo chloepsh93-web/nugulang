@@ -36,7 +36,11 @@ function filtersFromQuery(q) {
 function setTitle(t) { document.title = t ? `${t} · 누구랑 볼까` : '누구랑 볼까 · 동행으로 찾는 수도권 문화예술'; }
 
 function shell(route, body) {
-  root.innerHTML = V.demoBanner() + V.header(state.user, route, COMPANION_IDS.includes(S.getWho()) ? S.getWho() : null) + `<main id="main" tabindex="-1">${body}</main>` + V.footer(state.cat?.collectedAt, state.cat?.source);
+  // 첫 화면(동행 고르기)과 상세(아래 고정 버튼)에서는 아래 탭을 숨겨 한 화면에 한 일만 남긴다.
+  const bar = route === 'who' || route === 'detail' ? '' : V.tabbar(route, state.user);
+  document.body.classList.toggle('has-tabbar', !!bar);
+  document.body.classList.toggle('has-cta', route === 'detail');
+  root.innerHTML = V.demoBanner() + V.header(state.user, route, COMPANION_IDS.includes(S.getWho()) ? S.getWho() : null) + `<main id="main" tabindex="-1">${body}</main>` + V.footer(state.cat?.collectedAt, state.cat?.source) + bar;
   root.querySelectorAll('img[data-fallback]').forEach((img) => {
     img.addEventListener('error', () => { img.remove(); }, { once: true });
     img.addEventListener('load', () => img.parentElement?.classList.add('has-img'), { once: true });
@@ -73,6 +77,35 @@ function ask(message, { input = false, ok = '확인', danger = false } = {}) {
   });
 }
 
+// 공유: 입장권 모양 카드를 먼저 보여 주고, 링크 복사나 다른 앱으로 보내기를 고르게 한다.
+function shareTicket(it) {
+  const w = S.getWho();
+  const ctx = { ...ctxBase(), companion: COMPANION_IDS.includes(w) ? w : null };
+  const url = location.href.split('?')[0];
+  const v = state.cat.venuesById[it.venue_id];
+  const text = `${it.title} 같이 보러 갈래요? · ${v.name}`;
+  const d = document.createElement('div');
+  d.className = 'modal';
+  d.innerHTML = `<div class="modal-box ticket-box" role="dialog" aria-modal="true" aria-labelledby="mtitle">${V.ticket(it, state.cat, ctx)}
+    <div class="stack"><button class="btn primary" data-m="copy">링크 복사하기</button>
+    ${navigator.share ? '<button class="btn ghost" data-m="share">다른 앱으로 보내기</button>' : ''}
+    <button class="link-btn" data-m="no">닫기</button></div></div>`;
+  const close = () => { d.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  d.addEventListener('click', async (e) => {
+    const m = e.target.closest('[data-m]')?.dataset.m;
+    if (m === 'no' || e.target === d) close();
+    if (m === 'copy') {
+      const ok = await navigator.clipboard?.writeText(`${text}\n${url}`).then(() => true, () => false);
+      toast(ok ? '링크를 복사했어요. 메신저에 붙여 넣어 보내세요.' : '복사하지 못했어요. 주소창의 주소를 보내 주세요.'); close();
+    }
+    if (m === 'share') { navigator.share({ title: it.title, text, url }).catch(() => {}); close(); }
+  });
+  document.addEventListener('keydown', onKey);
+  document.body.append(d);
+  d.querySelector('[data-m=copy]').focus();
+}
+
 let lastPath = '';
 async function render() {
   const { parts, q } = parseHash();
@@ -103,7 +136,7 @@ async function render() {
         if (!it) { shell('', V.notFound()); break; }
         const reviews = await S.listReviews(id).catch(() => []);
         setTitle(it.title);
-        shell('', V.detail(it, cat, { ...ctx, companion: COMPANION_IDS.includes(ctx.who) ? ctx.who : null }, reviews, state.stats[id], state.user));
+        shell('detail', V.detail(it, cat, { ...ctx, companion: COMPANION_IDS.includes(ctx.who) ? ctx.who : null }, reviews, state.stats[id], state.user));
         if (q.get('focus') === 'reviews') document.getElementById('reviews')?.scrollIntoView();
         break;
       }
@@ -198,10 +231,7 @@ root.addEventListener('click', async (e) => {
       () => { t.disabled = false; toast('위치를 받지 못했어요. 지역을 골라 주세요.'); },
       { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 });
   } else if (ds.share) {
-    const it = state.cat.itemsById[ds.share];
-    const url = location.href.split('?')[0];
-    if (navigator.share) navigator.share({ title: it.title, text: `${it.title} · 누구랑 볼까`, url }).catch(() => {});
-    else { await navigator.clipboard?.writeText(url).catch(() => {}); toast('주소를 복사했어요'); }
+    shareTicket(state.cat.itemsById[ds.share]);
   } else if (ds.ics) {
     const it = state.cat.itemsById[ds.ics];
     if (!it.start_date) { toast('날짜가 정해지지 않은 항목이에요'); return; }

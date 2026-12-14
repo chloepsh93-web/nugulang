@@ -42,6 +42,10 @@ test('첫 방문: 누구랑 볼까? 동행 선택 화면', async () => {
   assert.match(text(), /오늘은\s*누구랑 볼까/);
   assert.equal($$('.who-card').length, 5);
   assert.equal($$('.card').length, 0, '동행을 고르기 전에는 홈 카드가 없어야 함');
+  assert.equal($$('.who-card img.illust').length, 5, '원본 손그림이 아님');
+  assert.ok($$('.who-card img').every((i) => /\/img\/\w+\.webp$/.test(i.getAttribute('src'))));
+  assert.equal($$('svg').length, 0, '직접 그린 SVG가 남아 있음');
+  assert.equal($('.tabbar'), null, '첫 화면에는 아래 탭이 없어야 함');
   assert.match(text(), /체험판/);
   $('[data-who=kids]').click(); await tick(); await tick();
   assert.equal(JSON.parse(w.localStorage.getItem('nugu.who.v1')), 'kids');
@@ -51,8 +55,11 @@ test('홈: 동행·지역·탭·큰 카드·가까운 곳', async () => {
   await go('#/');
   assert.match($('.home-head h1').textContent, /아이와 가기 좋은 곳/);
   assert.match($('.who-chip').textContent, /아이와/);
-  assert.ok($$('.row-scroll.big .card.big').length >= 3);
-  assert.ok($$('.row-scroll.big .card .fit').length >= 3, '큰 카드에 동행 적합도가 없음');
+  assert.ok($$('.picks .card.big').length >= 3);
+  assert.ok($$('.picks .card .fit').length >= 3, '큰 카드에 동행 적합도가 없음');
+  assert.equal($$('.tabbar a').length, 4);
+  assert.match($('.tabbar a[aria-current]').textContent, /홈/);
+  assert.equal($$('.row-scroll').length, 0, '가로 넘김 목록은 쓰지 않음');
   assert.match($('.loc summary').textContent, /서울/);
   assert.ok($$('.near-list li').length >= 3);
   assert.match($('.near-list').textContent, /약 \d/);
@@ -80,6 +87,13 @@ test('상세: 내 혜택 칩과 가고싶어요·다녀왔어요·후기', async
   assert.equal($$('.main-actions .act').length, 3);
   assert.ok($$('.benefit-chips .bchip').length >= 1);
   assert.match($('.my-fit').textContent, /부모님과/);
+  assert.equal($('.tabbar'), null, '상세에는 아래 탭 대신 고정 버튼');
+  assert.equal($$('.cta-bar .btn:not(.ghost)').length, 1, '주 버튼은 하나');
+  $('.cta-bar [data-share]').click(); await tick();
+  assert.match($('.modal .ticket').textContent, new RegExp(it.title.slice(0, 6)));
+  assert.match($('.modal .ticket').textContent, /부모님과/);
+  $('.modal [data-m=no]').click(); await tick();
+  assert.equal($('.modal'), null);
   $('.main-actions [data-visited]').click(); await tick(); await tick();
   assert.equal($('.main-actions [data-visited]').getAttribute('aria-pressed'), 'true');
   await go('#/me');
