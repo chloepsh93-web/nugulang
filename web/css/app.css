@@ -11,7 +11,7 @@
   --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
 }
 * { box-sizing: border-box; }
-html { font-size: 17px; -webkit-text-size-adjust: 100%; }
+html { font-size: 17px; -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
 html.big { font-size: 20.4px; }
 body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--paper-warm); line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
 body.has-tabbar { padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom)); }
