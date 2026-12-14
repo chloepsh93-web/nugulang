@@ -85,3 +85,39 @@ test('안전: 이스케이프와 URL 검사', () => {
   assert.equal(C.safeUrl('https://www.mmca.go.kr/a?b=1'), 'https://www.mmca.go.kr/a?b=1');
   assert.equal(C.hostOf('https://www.mmca.go.kr/a'), 'mmca.go.kr');
 });
+
+test('홈 탭: 분야와 시설 종류로 나눔', () => {
+  assert.ok(C.inTab(item({ category: '상설전시' }), venue(), 'exhibit'));
+  assert.ok(C.inTab(item({ category: '뮤지컬' }), venue(), 'stage'));
+  assert.ok(!C.inTab(item(), venue(), 'stage'));
+  assert.ok(C.inTab(item(), venue({ type: 'museum' }), 'museum'));
+  assert.ok(C.inTab(item(), venue({ type: 'gallery' }), 'art'));
+  assert.ok(C.inTab(item({ category: '축제·행사' }), venue(), 'festival'));
+  assert.ok(C.inTab(item(), venue(), 'all'));
+});
+
+test('거리: 직선거리와 표시', () => {
+  const km = C.distanceKm(C.PLACE_ORIGINS.서울, C.PLACE_ORIGINS.인천);
+  assert.ok(km > 25 && km < 30, String(km));
+  assert.equal(C.distanceKm(C.PLACE_ORIGINS.서울, { lat: null }), null);
+  assert.equal(C.formatKm(0.42), '400m');
+  assert.equal(C.formatKm(3.26), '3.3km');
+  assert.equal(C.formatKm(27.4), '27km');
+});
+
+test('내 혜택 칩: 해당하는 것 먼저, 단체 제외', () => {
+  const it = item({ discounts: [{ type: 'youth', label: '청소년', rate: 0.5 }, { type: 'senior', label: '만 65세 이상', price: 0 }, { type: 'group', label: '단체', rate: 0.2 }] });
+  const chips = C.benefitChips(it, { ...C.DEFAULT_PROFILE, age: 'senior' });
+  assert.deepEqual(chips.map((c) => [c.label, c.on]), [['만 65세 이상', true], ['청소년', false]]);
+  assert.equal(C.benefitChips(item({ price: { base: 0 } }))[0].label, '누구나 무료');
+});
+
+test('관람 기록: 분야·동행 비율', () => {
+  const items = { a: item({ id: 'a' }), b: item({ id: 'b', category: '연극' }), c: item({ id: 'c', category: '전시' }) };
+  const venues = { 'v-1': venue() };
+  const tp = C.tasteProfile([{ id: 'a', companion: 'parent', date: '2026-12-01' }, { id: 'b', companion: 'parent', date: '2026-12-03' }, { id: 'c', companion: 'kids', date: '2026-12-02' }, { id: 'zz' }], items, venues);
+  assert.equal(tp.total, 3);
+  assert.equal(tp.kinds.find((k) => k.id === 'exhibit').pct, 67);
+  assert.equal(tp.who[0].id, 'parent');
+  assert.equal(tp.recent[0].id, 'b');
+});

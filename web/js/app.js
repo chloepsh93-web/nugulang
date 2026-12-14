@@ -16,7 +16,7 @@ function parseHash() {
 function ctxBase() {
   return {
     today: todayKST(), profile: S.getProfile(), date: S.getVisitDate(), saved: S.getSaved(),
-    statsById: state.stats,
+    statsById: state.stats, who: S.getWho(), visited: S.getVisited(), place: state.here ?? S.getPlace(),
   };
 }
 
@@ -36,7 +36,7 @@ function filtersFromQuery(q) {
 function setTitle(t) { document.title = t ? `${t} · 누구랑 볼까` : '누구랑 볼까 · 동행으로 찾는 수도권 문화예술'; }
 
 function shell(route, body) {
-  root.innerHTML = V.demoBanner() + V.header(state.user, route) + `<main id="main" tabindex="-1">${body}</main>` + V.footer(state.cat?.collectedAt, state.cat?.source);
+  root.innerHTML = V.demoBanner() + V.header(state.user, route, COMPANION_IDS.includes(S.getWho()) ? S.getWho() : null) + `<main id="main" tabindex="-1">${body}</main>` + V.footer(state.cat?.collectedAt, state.cat?.source);
   root.querySelectorAll('img[data-fallback]').forEach((img) => {
     img.addEventListener('error', () => { img.remove(); }, { once: true });
     img.addEventListener('load', () => img.parentElement?.classList.add('has-img'), { once: true });
@@ -81,7 +81,13 @@ async function render() {
   const cat = state.cat;
   try {
     switch (route) {
-      case '': setTitle(); shell('home', V.home(cat, ctx)); break;
+      case '': {
+        // 처음 온 사람에게는 '누구랑 볼까?'부터 묻는다. 고르거나 건너뛰면 다시 묻지 않는다.
+        if (ctx.who == null) { setTitle('누구랑 볼까?'); shell('who', V.who(null, '#/')); break; }
+        setTitle(); shell('home', V.home(cat, { ...ctx, companion: COMPANION_IDS.includes(ctx.who) ? ctx.who : null, tab: q.get('tab') }));
+        break;
+      }
+      case 'who': setTitle('누구랑 볼까?'); shell('who', V.who(ctx.who, q.get('next') || '#/')); break;
       case 'explore': {
         const f = filtersFromQuery(q);
         const sort = q.get('sort') ?? (f.companion ? 'fit' : 'ending');
@@ -97,7 +103,7 @@ async function render() {
         if (!it) { shell('', V.notFound()); break; }
         const reviews = await S.listReviews(id).catch(() => []);
         setTitle(it.title);
-        shell('', V.detail(it, cat, ctx, reviews, state.stats[id], state.user));
+        shell('', V.detail(it, cat, { ...ctx, companion: COMPANION_IDS.includes(ctx.who) ? ctx.who : null }, reviews, state.stats[id], state.user));
         if (q.get('focus') === 'reviews') document.getElementById('reviews')?.scrollIntoView();
         break;
       }
@@ -113,13 +119,13 @@ async function render() {
         if (!v) { shell('', V.notFound()); break; }
         setTitle(v.name); shell('', V.venuePage(v, cat, ctx)); break;
       }
-      case 'saved': setTitle('찜'); shell('saved', V.savedPage(cat, ctx)); break;
+      case 'saved': setTitle('가고싶어요'); shell('saved', V.savedPage(cat, ctx)); break;
       case 'login':
         if (state.user) { location.replace(q.get('next') || '#/me'); return; }
         setTitle('로그인'); shell('me', V.login(q.get('next'))); break;
       case 'me': {
         const mine = state.user ? await S.myReviews().catch(() => []) : [];
-        setTitle('내 정보'); shell('me', V.me(state.user, ctx.profile, ctx.date, mine, cat, S.getPrefs()));
+        setTitle('내 정보'); shell('me', V.me(state.user, ctx.profile, ctx.date, mine, cat, S.getPrefs(), ctx.visited));
         if (q.get('edit') === 'benefit') document.getElementById('benefit')?.scrollIntoView();
         break;
       }
@@ -172,8 +178,25 @@ root.addEventListener('click', async (e) => {
   } else if (ds.save) {
     e.preventDefault();
     const on = S.toggleSaved(ds.save);
-    toast(on ? '찜했어요' : '찜을 풀었어요');
+    toast(on ? '가고싶어요에 담았어요' : '가고싶어요에서 뺐어요');
     render();
+  } else if (ds.who) {
+    S.setWho(COMPANION_IDS.includes(ds.who) ? ds.who : 'skip');
+    const next = /^#\/[\w/?=&%.,·-]*$/.test(ds.next ?? '') ? ds.next : '#/';
+    if (location.hash === next || (next === '#/' && !location.hash.replace(/^#\/?/, ''))) render(); else location.hash = next;
+  } else if (ds.visited) {
+    const w = S.getWho();
+    const on = S.toggleVisited(ds.visited, COMPANION_IDS.includes(w) ? w : null, todayKST());
+    toast(on ? '다녀온 곳으로 남겼어요. 후기도 남겨 주세요.' : '다녀왔어요를 지웠어요');
+    render();
+  } else if (ds.place) {
+    if (ds.place !== 'here') { state.here = null; S.setPlace({ mode: 'region', region: ds.place }); render(); return; }
+    if (!navigator.geolocation) { toast('이 브라우저는 위치를 지원하지 않아요'); return; }
+    t.disabled = true;
+    navigator.geolocation.getCurrentPosition(
+      (pos) => { state.here = { mode: 'here', lat: pos.coords.latitude, lng: pos.coords.longitude }; render(); },
+      () => { t.disabled = false; toast('위치를 받지 못했어요. 지역을 골라 주세요.'); },
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 });
   } else if (ds.share) {
     const it = state.cat.itemsById[ds.share];
     const url = location.href.split('?')[0];

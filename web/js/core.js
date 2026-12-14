@@ -327,3 +327,76 @@ export function safeUrl(u) {
 export function hostOf(u) {
   try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; }
 }
+
+// ---------- 홈 탭 ----------
+const STAGE = ['뮤지컬', '연극', '공연'];
+export const HOME_TABS = [
+  { id: 'all', label: '전체' },
+  { id: 'exhibit', label: '전시' },
+  { id: 'stage', label: '공연' },
+  { id: 'museum', label: '박물관' },
+  { id: 'art', label: '미술관' },
+  { id: 'festival', label: '축제' },
+];
+export function inTab(item, venue, tab) {
+  switch (tab) {
+    case 'exhibit': return item.category === '전시' || item.category === '상설전시';
+    case 'stage': return STAGE.includes(item.category);
+    case 'museum': return venue?.type === 'museum';
+    case 'art': return venue?.type === 'art_museum' || venue?.type === 'gallery';
+    case 'festival': return item.category === '축제·행사';
+    default: return true;
+  }
+}
+
+// ---------- 위치·거리 ----------
+// 지역만 고른 경우 거리 기준점(시청·도청). 좌표는 시설 대표 위치의 대략값이라 직선거리로만 쓴다.
+export const PLACE_ORIGINS = {
+  서울: { lat: 37.5663, lng: 126.9779, label: '서울시청' },
+  인천: { lat: 37.4563, lng: 126.7052, label: '인천시청' },
+  경기: { lat: 37.2894, lng: 127.0533, label: '경기도청' },
+};
+export function distanceKm(a, b) {
+  if (!a || !b || a.lat == null || b.lat == null) return null;
+  const R = 6371, rad = (x) => (x * Math.PI) / 180;
+  const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+export function formatKm(km) {
+  if (km == null) return '';
+  if (km < 1) return `${Math.max(100, Math.round(km * 10) * 100)}m`;
+  if (km < 10) return `${km.toFixed(1)}km`;
+  return `${Math.round(km)}km`;
+}
+
+// ---------- 내 혜택 칩 ----------
+// 상세 화면 상단에 '내 조건으로 받을 수 있는 혜택'(on)과 '조건이 맞으면 받을 수 있는 혜택'(off)을 나눠 보여 준다.
+export function benefitChips(item, profile = DEFAULT_PROFILE, date = null) {
+  const chips = [];
+  if (item.price?.base === 0) chips.push({ label: '누구나 무료', on: true });
+  const seen = new Set();
+  for (const d of item.discounts ?? []) {
+    if (d.type === 'group') continue;
+    const key = d.type === 'resident' || d.type === 'culture_day' ? d.label : d.type;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    chips.push({ label: d.label, on: discountApplies(d, profile, date), type: d.type });
+  }
+  return chips.sort((a, b) => b.on - a.on);
+}
+
+// ---------- 관람 기록 ----------
+// visited: [{ id, date, companion }] → 탭 분류별·동행별 비율
+export function tasteProfile(visited, itemsById, venuesById) {
+  const rows = visited.map((v) => ({ ...v, item: itemsById[v.id] })).filter((v) => v.item);
+  const total = rows.length;
+  const pct = (n) => (total ? Math.round((n / total) * 100) : 0);
+  const kinds = HOME_TABS.filter((t) => ['exhibit', 'stage', 'festival'].includes(t.id))
+    .map((t) => ({ id: t.id, label: t.label, n: rows.filter((r) => inTab(r.item, venuesById[r.item.venue_id], t.id)).length }))
+    .map((k) => ({ ...k, pct: pct(k.n) }));
+  const who = COMPANIONS.map((c) => ({ id: c.id, label: c.label, n: rows.filter((r) => r.companion === c.id).length }))
+    .filter((c) => c.n).map((c) => ({ ...c, pct: pct(c.n) })).sort((a, b) => b.n - a.n);
+  const recent = [...rows].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '')).slice(0, 5);
+  return { total, kinds, who, recent };
+}

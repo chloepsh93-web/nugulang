@@ -3,13 +3,14 @@ import {
   COMPANIONS, companionLabel, CATEGORIES, REGIONS, ORIGIN_REGIONS, VENUE_TYPES, AMENITIES, SORTS,
   eventStatus, formatPeriod, formatWon, bestPrice, companionFit, originInfo, countryName,
   esc, safeUrl, hostOf, REVIEW_TAGS, CROWD, discountedPrice, formatDate, weekday,
+  HOME_TABS, inTab, PLACE_ORIGINS, distanceKm, formatKm, benefitChips, tasteProfile,
 } from './core.js';
 import { companionArt, heroArt, placeholderArt, logoMark } from './illust.js';
 import { CONFIG, isLiveMode } from './config.js';
 
 export const DISTRICTS = {
   서울: '강남구 강동구 강북구 강서구 관악구 광진구 구로구 금천구 노원구 도봉구 동대문구 동작구 마포구 서대문구 서초구 성동구 성북구 송파구 양천구 영등포구 용산구 은평구 종로구 중구 중랑구'.split(' '),
-  인천: '중구 동구 미추홀구 연수구 남동구 부평구 계양구 서구 강화군 옹진군'.split(' '),
+  인천: '제물포구 영종구 미추홀구 연수구 남동구 부평구 계양구 서구 검단구 강화군 옹진군'.split(' '),
   경기: '수원시 성남시 고양시 용인시 부천시 안산시 안양시 남양주시 화성시 평택시 의정부시 시흥시 파주시 광명시 김포시 군포시 광주시 이천시 양주시 오산시 구리시 안성시 포천시 의왕시 하남시 여주시 동두천시 과천시 가평군 양평군 연천군'.split(' '),
 };
 const AGE_LABEL = { adult: '성인', youth: '청소년(13~24세)', child: '어린이', senior: '만 65세 이상' };
@@ -17,13 +18,15 @@ const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 
 const fitLevel = (s) => (s >= 75 ? { t: '잘 맞아요', c: 'good' } : s >= 55 ? { t: '괜찮아요', c: 'ok' } : { t: '덜 맞아요', c: 'low' });
 
-export function header(user, route) {
+export function header(user, route, who = null) {
   const on = (r) => (route === r ? ' aria-current="page"' : '');
+  const w = COMPANIONS.find((c) => c.id === who);
   return `<header class="top"><div class="wrap top-in">
     <a class="logo" href="#/">${logoMark}<span>누구랑 볼까</span></a>
+    <a class="who-chip${w ? ' on' : ''}" href="#/who" aria-label="동행 바꾸기, 지금은 ${w ? w.label : '정하지 않음'}">${w ? `${companionArt(w.id, '')}<span>${w.label}</span>` : '<span>누구랑?</span>'}</a>
     <nav class="nav" aria-label="주 메뉴">
       <a href="#/explore"${on('explore')}>둘러보기</a>
-      <a href="#/saved"${on('saved')}>찜</a>
+      <a href="#/saved"${on('saved')}>가고싶어요</a>
       <a href="#/me"${on('me')}>${user ? esc(user.nickname) : '로그인'}</a>
     </nav></div></header>`;
 }
@@ -41,39 +44,84 @@ export function demoBanner() {
   return `<div class="demo-bar" role="note">체험판이에요. 로그인과 후기는 이 기기에만 저장돼요.</div>`;
 }
 
+// ---------- 첫 화면: 누구랑 볼까? ----------
+// 넷플릭스 프로필 선택처럼 '오늘의 동행'을 먼저 고르게 한다. 고른 값은 기기에 남고 추천·상세 화면이 함께 바뀐다.
+export function who(current, next = '#/') {
+  return `<section class="who-screen"><div class="wrap">
+    <p class="eyebrow">서울 · 인천 · 경기 전시와 공연</p>
+    <h1>오늘은 <span class="hl">누구랑</span> 볼까?</h1>
+    <p class="lead">같이 가는 사람을 고르면 편의시설, 관람 연령, 다녀온 사람들의 후기를 따져 맞는 곳부터 보여 드려요. 언제든 위쪽에서 바꿀 수 있어요.</p>
+    <div class="who-grid">
+      ${COMPANIONS.map((c) => `<button type="button" class="who-card${current === c.id ? ' on' : ''}" data-who="${c.id}" data-next="${esc(next)}" aria-pressed="${current === c.id}">
+        ${companionArt(c.id, c.label)}<b>${c.label}</b><span>${c.phrase}</span></button>`).join('')}
+    </div>
+    <button type="button" class="link-btn" data-who="skip" data-next="${esc(next)}">정하지 않고 둘러볼게요</button>
+  </div></section>`;
+}
+
 // ---------- 홈 ----------
+// 기준 위치(지역 또는 내 위치) → 탭 → 동행에 맞는 큰 카드 → 가까운 곳 순서. 포스터가 없어도 일러스트로 화면이 유지된다.
+export function placeInfo(place, profile) {
+  if (place?.mode === 'here' && place.lat != null) return { mode: 'here', label: '내 위치', origin: { lat: place.lat, lng: place.lng }, originLabel: '내 위치', region: null };
+  const region = REGIONS.includes(place?.region) ? place.region : REGIONS.includes(profile?.residence?.region) ? profile.residence.region : '서울';
+  const o = PLACE_ORIGINS[region];
+  return { mode: 'region', label: region, origin: o, originLabel: o.label, region };
+}
+
 export function home(cat, ctx) {
-  const { today } = ctx;
-  const live = cat.items.filter((i) => ['running', 'ending', 'permanent'].includes(eventStatus(i, today).key));
-  const ending = cat.items.filter((i) => eventStatus(i, today).key === 'ending').sort((a, b) => a.end_date.localeCompare(b.end_date)).slice(0, 6);
+  const { today, companion } = ctx;
+  const tab = HOME_TABS.some((t) => t.id === ctx.tab) ? ctx.tab : 'all';
+  const pl = placeInfo(ctx.place, ctx.profile);
+  const w = COMPANIONS.find((c) => c.id === companion);
+  const vOf = (i) => cat.venuesById[i.venue_id];
+  const inT = cat.items.filter((i) => inTab(i, vOf(i), tab));
+  const st = (i) => eventStatus(i, today).key;
+  const live = inT.filter((i) => ['running', 'ending', 'permanent'].includes(st(i)));
+  const dist = (i) => distanceKm(pl.origin, vOf(i));
+  const near = (i) => (pl.mode === 'region' ? vOf(i).region === pl.region : (dist(i) ?? 999) <= 30);
+  const score = (i) => (companion ? companionFit(i, vOf(i), companion, ctx.statsById?.[i.id]).score : 0);
+  const pickPool = live.filter(near).length >= 3 ? live.filter(near) : live;
+  const picks = [...pickPool].sort((a, b) => score(b) - score(a) || (dist(a) ?? 999) - (dist(b) ?? 999)).slice(0, 8);
+  const nearList = [...live].filter((i) => dist(i) != null).sort((a, b) => dist(a) - dist(b)).slice(0, 6);
+  const ending = inT.filter((i) => st(i) === 'ending').sort((a, b) => a.end_date.localeCompare(b.end_date)).slice(0, 6);
   const free = live.filter((i) => i.price?.base === 0).slice(0, 6);
-  const upcoming = cat.items.filter((i) => eventStatus(i, today).key === 'upcoming').sort((a, b) => a.start_date.localeCompare(b.start_date)).slice(0, 6);
-  const counts = Object.fromEntries(REGIONS.map((r) => [r, cat.items.filter((i) => cat.venuesById[i.venue_id].region === r).length]));
+  const upcoming = inT.filter((i) => st(i) === 'upcoming').sort((a, b) => a.start_date.localeCompare(b.start_date)).slice(0, 6);
+  const tabHref = (id) => (id === 'all' ? '#/' : `#/?tab=${id}`);
+  const tabExplore = { exhibit: '&cat=전시,상설전시', stage: '&cat=뮤지컬,연극,공연', festival: '&cat=축제·행사' }[tab] ?? '';
   return `
-  <section class="hero"><div class="wrap hero-in">
-    <div class="hero-copy">
-      <p class="eyebrow">서울 · 인천 · 경기 전시와 공연 ${cat.items.length}건</p>
-      <h1>오늘은<br><span class="hl">누구랑</span> 볼까?</h1>
-      <p class="lead">같이 가는 사람에 따라 좋은 곳이 달라요. 동행을 고르면 편의시설, 관람 연령, 다녀온 사람들의 후기를 따져 맞는 곳부터 보여 드려요.</p>
+  <section class="home-head"><div class="wrap home-head-in">
+    <div class="home-copy">
+      <details class="loc">
+        <summary><span class="loc-pin" aria-hidden="true"></span><b>${esc(pl.label)}</b> 기준 <span class="muted small">바꾸기</span></summary>
+        <div class="loc-menu" role="group" aria-label="기준 위치">
+          ${REGIONS.map((r) => `<button type="button" class="chip${pl.region === r ? ' on' : ''}" data-place="${r}">${r}</button>`).join('')}
+          <button type="button" class="chip${pl.mode === 'here' ? ' on' : ''}" data-place="here">내 위치</button>
+          <p class="muted small">내 위치는 이 기기 안에서 거리 계산에만 쓰고 저장·전송하지 않아요.</p>
+        </div>
+      </details>
+      <h1>${w ? `<span class="hl">${w.label}</span> 가기 좋은 곳` : `오늘은 <span class="hl">누구랑</span> 볼까?`}</h1>
+      <p class="lead">${w ? `${esc(w.phrase)} 편의시설과 관람 연령, 다녀온 분들의 후기를 따져 맞는 순서로 골랐어요.` : '동행을 고르면 맞는 곳부터 보여 드려요.'} <a href="#/who">${w ? '동행 바꾸기' : '동행 고르기'}</a></p>
     </div>
-    <div class="hero-art">${heroArt()}</div>
+    <div class="home-art">${w ? companionArt(w.id, w.label) : heroArt()}</div>
   </div></section>
-  <section class="wrap pick">
-    <h2 class="sr-only">동행 고르기</h2>
-    <div class="pick-grid">
-      ${COMPANIONS.map((c) => `<a class="pick-card" href="#/explore?with=${c.id}">
-        ${companionArt(c.id, c.label)}<b>${c.label}</b><span>${c.phrase}</span></a>`).join('')}
-    </div>
-  </section>
+  <nav class="wrap tabs" aria-label="분야">
+    ${HOME_TABS.map((t) => `<a href="${tabHref(t.id)}"${t.id === tab ? ' aria-current="page"' : ''}>${t.label}</a>`).join('')}
+  </nav>
+  ${picks.length ? `<section class="wrap shelf"><div class="shelf-head"><div><h2>${w ? `${w.label} 볼 만한 곳` : '지금 볼 만한 곳'}</h2><p>${pl.mode === 'region' && pickPool !== live ? `${esc(pl.label)}에서 ` : ''}${w ? '잘 맞는 순서예요' : '가까운 순서예요'}</p></div><a class="more" href="#/explore?${w ? `with=${w.id}&` : ''}status=now${tabExplore}">모두 보기</a></div>
+    <div class="row-scroll big">${picks.map((i) => card(i, cat, ctx, { big: true, km: dist(i) })).join('')}</div></section>` : empty('이 분야는 지금 열린 곳이 없어요', '다른 탭을 눌러 보세요.')}
+  ${nearList.length ? `<section class="wrap near"><div class="shelf-head"><div><h2>가까운 곳</h2><p>${esc(pl.originLabel)}에서 직선거리 기준이에요</p></div></div>
+    <ol class="near-list">${nearList.map((i) => { const v = vOf(i); const bp = bestPrice(i, ctx.profile, ctx.date); return `<li><a href="#/e/${esc(i.id)}">
+      <span class="near-km">약 ${formatKm(dist(i))}</span>
+      <span class="near-main"><b>${esc(i.title)}</b><span class="muted small">${esc(v.name)} · ${esc(v.region)} ${esc(v.district ?? '')}</span></span>
+      <span class="near-price">${formatWon(bp.price)}</span></a></li>`; }).join('')}</ol></section>` : ''}
   <section class="wrap quick" aria-label="빠른 찾기">
-    <a class="chip-lg" href="#/explore?free=1">무료로 볼 수 있는 곳 ${live.filter((i) => i.price?.base === 0).length}</a>
-    <a class="chip-lg" href="#/explore?status=ending">2주 안에 끝나요 ${cat.items.filter((i) => eventStatus(i, today).key === 'ending').length}</a>
+    <a class="chip-lg" href="#/explore?free=1">무료로 볼 수 있는 곳 ${cat.items.filter((i) => i.price?.base === 0 && ['running', 'ending', 'permanent'].includes(st(i))).length}</a>
+    <a class="chip-lg" href="#/explore?status=ending">2주 안에 끝나요 ${cat.items.filter((i) => st(i) === 'ending').length}</a>
     <a class="chip-lg" href="#/explore?docent=1">해설 듣기 좋은 곳</a>
-    ${REGIONS.map((r) => `<a class="chip-lg" href="#/explore?region=${encodeURIComponent(r)}">${r} ${counts[r]}</a>`).join('')}
   </section>
   ${shelf('곧 끝나요', '놓치기 전에 가 보세요', ending, cat, ctx, '#/explore?status=ending')}
   ${shelf('지갑 걱정 없이', '입장료가 없는 전시와 행사', free, cat, ctx, '#/explore?free=1')}
-  ${shelf('곧 열려요', '미리 찜해 두세요', upcoming, cat, ctx, '#/explore?status=upcoming')}
+  ${shelf('곧 열려요', '가고싶어요로 담아 두세요', upcoming, cat, ctx, '#/explore?status=upcoming')}
   <section class="wrap why">
     <h2>티켓 판매 앱과 무엇이 다른가요</h2>
     <div class="why-grid">
@@ -105,19 +153,19 @@ export function card(item, cat, ctx, opt = {}) {
   const fit = ctx.companion ? companionFit(item, v, ctx.companion, ctx.statsById?.[item.id]) : null;
   const lv = fit && fitLevel(fit.score);
   const saved = ctx.saved?.includes(item.id);
-  return `<article class="card${opt.compact ? ' compact' : ''}">
+  return `<article class="card${opt.compact ? ' compact' : ''}${opt.big ? ' big' : ''}">
     <a href="#/e/${esc(item.id)}" class="card-link" aria-label="${esc(item.title)} 자세히">
       ${poster(item)}
       <div class="card-body">
         <div class="badges"><span class="badge st-${st.key}">${esc(st.label)}</span><span class="badge">${esc(item.category)}</span>${item.docent?.available ? '<span class="badge">해설</span>' : ''}</div>
         <h3>${esc(item.title)}</h3>
-        <p class="meta">${esc(v.name)} · ${esc(v.region)} ${esc(v.district ?? '')}</p>
+        <p class="meta">${esc(v.name)} · ${esc(v.region)} ${esc(v.district ?? '')}${opt.km != null ? ` · 약 ${formatKm(opt.km)}` : ''}</p>
         <p class="meta">${esc(formatPeriod(item))}</p>
         <p class="price">${bp.applied.length ? `<s>${formatWon(bp.base)}</s> ` : ''}<b>${formatWon(bp.price)}</b>${bp.applied.length ? ` <span class="why-price">${esc(bp.applied[0].label)}</span>` : ''}</p>
         ${fit ? `<p class="fit fit-${lv.c}"><b>${companionLabel(ctx.companion)} ${lv.t}</b>${fit.reasons.length ? ' · ' + fit.reasons.map(esc).join(', ') : ''}${fit.warnings.length ? `<span class="warn"> · ${fit.warnings.map(esc).join(', ')}</span>` : ''}</p>` : ''}
       </div>
     </a>
-    <button class="save${saved ? ' on' : ''}" data-save="${esc(item.id)}" aria-pressed="${saved}" aria-label="${saved ? '찜 해제' : '찜하기'}">${saved ? '♥' : '♡'}</button>
+    <button class="save${saved ? ' on' : ''}" data-save="${esc(item.id)}" aria-pressed="${saved}" aria-label="${saved ? '가고싶어요 해제' : '가고싶어요'}">${saved ? '♥' : '♡'}</button>
   </article>`;
 }
 
@@ -186,6 +234,9 @@ export function detail(item, cat, ctx, reviews, stats, me) {
   const bp = bestPrice(item, ctx.profile, ctx.date);
   const o = originInfo(item);
   const saved = ctx.saved?.includes(item.id);
+  const visited = ctx.visited?.some((x) => x.id === item.id);
+  const chips = benefitChips(item, ctx.profile, ctx.date);
+  const myFit = ctx.companion ? companionFit(item, v, ctx.companion, stats) : null;
   const src = safeUrl(item.source_url);
   const book = safeUrl(item.booking_url);
   const home = safeUrl(v.homepage);
@@ -211,14 +262,20 @@ export function detail(item, cat, ctx, reviews, stats, me) {
           <div><dt>작품 출신</dt><dd>${esc(o.label)}${o.countries.length ? ` <span class="muted">(${o.countries.map(countryName).map(esc).join(', ')})</span>` : ''}</dd></div>
           ${item.organizer ? `<div><dt>주최</dt><dd>${esc(item.organizer)}</dd></div>` : ''}
         </dl>
+        ${myFit ? `<p class="my-fit fit-${fitLevel(myFit.score).c}">${companionArt(ctx.companion, '')}<span><b>${companionLabel(ctx.companion)} ${fitLevel(myFit.score).t}</b>${myFit.reasons.length ? ` · ${myFit.reasons.map(esc).join(', ')}` : ''}${myFit.warnings.length ? `<span class="warn"> · ${myFit.warnings.map(esc).join(', ')}</span>` : ''}</span></p>` : ''}
+        <div class="main-actions">
+          <button class="act${saved ? ' on' : ''}" data-save="${esc(item.id)}" aria-pressed="${saved}"><span aria-hidden="true">${saved ? '♥' : '♡'}</span>가고싶어요</button>
+          <button class="act${visited ? ' on' : ''}" data-visited="${esc(item.id)}" aria-pressed="${visited}"><span aria-hidden="true">${visited ? '✓' : '○'}</span>다녀왔어요</button>
+          <a class="act" href="${me ? `#/review/${esc(item.id)}` : `#/login?next=${encodeURIComponent('#/review/' + item.id)}`}"><span aria-hidden="true">✎</span>${mine ? '내 후기' : '후기'}${stats?.total ? ` ${stats.total}` : ''}</a>
+        </div>
         <div class="price-box">
+          ${chips.length ? `<p class="pb-label">내 혜택</p><ul class="benefit-chips">${chips.map((c) => `<li class="bchip${c.on ? ' on' : ''}">${c.on ? '<span aria-hidden="true">✓ </span>' : ''}${esc(c.label)}${c.on ? '<span class="sr-only"> (해당)</span>' : ''}</li>`).join('')}</ul>` : ''}
           <p class="pb-label">내 혜택가</p>
           <p class="pb-price">${bp.applied.length ? `<s>${formatWon(bp.base)}</s> ` : ''}<b>${formatWon(bp.price)}</b></p>
           <p class="pb-why">${bp.unknown ? '가격은 공식 페이지에서 확인해 주세요.' : bp.applied.length ? `${esc(bp.applied[0].label)} 적용${bp.applied[0].condition ? ` · ${esc(bp.applied[0].condition)}` : ''}` : bp.free ? '누구나 무료예요.' : '적용되는 할인이 없어요.'} <a href="#/me?edit=benefit">조건 바꾸기</a></p>
           <div class="actions">
             ${book ? `<a class="btn" href="${esc(book)}" target="_blank" rel="noopener">예매·예약 페이지</a>` : ''}
             ${src ? `<a class="btn ghost" href="${esc(src)}" target="_blank" rel="noopener">공식 안내</a>` : ''}
-            <button class="btn ghost${saved ? ' on' : ''}" data-save="${esc(item.id)}" aria-pressed="${saved}">${saved ? '♥ 찜함' : '♡ 찜하기'}</button>
             <button class="btn ghost" data-share="${esc(item.id)}">공유</button>
             <button class="btn ghost" data-ics="${esc(item.id)}">캘린더에 담기</button>
           </div>
@@ -300,11 +357,19 @@ export function login(next) {
 }
 
 // ---------- 내 정보 ----------
-export function me(user, profile, date, myRevs, cat, prefs) {
+export function me(user, profile, date, myRevs, cat, prefs, visited = []) {
   const p = profile;
   const dist = p.residence?.region ? DISTRICTS[p.residence.region] : [];
+  const tp = tasteProfile(visited, cat.itemsById, cat.venuesById);
   return `<section class="wrap narrow">
     <h1 class="page-title">${user ? `${esc(user.nickname)} 님` : '내 정보'}</h1>
+    <div class="card-box stack taste" id="taste"><h2>나의 관람 기록</h2>
+      ${tp.total ? `<p class="muted small">다녀왔어요로 남긴 ${tp.total}곳 기준이에요. 이 기기에만 저장돼요.</p>
+      <div class="taste-bars">${tp.kinds.map((k) => `<div><span>${k.label}</span><span class="bar"><i style="width:${k.pct}%"></i></span><b>${k.pct}%</b></div>`).join('')}</div>
+      ${tp.who.length ? `<p>주로 <b>${tp.who.map((c) => `${esc(c.label)} ${c.pct}%`).join(', ')}</b> 다녀왔어요.</p>` : ''}
+      <h3>최근 다녀온 곳</h3><ul class="list">${tp.recent.map((r) => `<li><a href="#/e/${esc(r.id)}">${esc(r.item.title)}</a>${r.companion ? ` · ${esc(companionLabel(r.companion))}` : ''}${r.date ? ` · <span class="muted">${esc(r.date)}</span>` : ''}</li>`).join('')}</ul>`
+      : '<p class="muted">상세 화면에서 다녀왔어요를 누르면 전시·공연·축제 비율과 누구와 다녔는지가 여기 쌓여요.</p>'}
+    </div>
     <form data-form="benefit" class="stack card-box" id="benefit">
       <h2>내 혜택 조건</h2>
       <p class="muted small">이 기기에만 저장되고 서버로 보내지 않아요. 가격 계산에만 써요.</p>
@@ -334,13 +399,13 @@ export function me(user, profile, date, myRevs, cat, prefs) {
   </section>`;
 }
 
-// ---------- 찜 ----------
+// ---------- 가고싶어요 ----------
 export function savedPage(cat, ctx) {
   const items = ctx.saved.map((id) => cat.itemsById[id]).filter(Boolean);
   const gone = ctx.saved.length - items.length;
-  return `<section class="wrap"><h1 class="page-title">찜한 곳</h1>
+  return `<section class="wrap"><h1 class="page-title">가고싶어요</h1>
     ${gone ? `<p class="muted">끝났거나 내려간 항목 ${gone}건은 목록에서 뺐어요.</p>` : ''}
-    ${items.length ? `<div class="grid">${items.map((i) => card(i, cat, ctx)).join('')}</div>` : empty('아직 찜한 곳이 없어요', '마음에 드는 전시에 ♡를 눌러 두면 여기 모여요.', '<a class="btn" href="#/explore">둘러보기</a>')}
+    ${items.length ? `<div class="grid">${items.map((i) => card(i, cat, ctx)).join('')}</div>` : empty('아직 담은 곳이 없어요', '마음에 드는 전시에 ♡ 가고싶어요를 눌러 두면 여기 모여요.', '<a class="btn" href="#/explore">둘러보기</a>')}
   </section>`;
 }
 
@@ -412,7 +477,7 @@ export function dataPage(cat) {
     <ul class="list"><li><a href="./data/open/events.csv" download>전시·공연 목록 (CSV, ${cat.items.length}건)</a></li>
     <li><a href="./data/open/venues.csv" download>문화시설 목록 (CSV, ${cat.venues.length}곳)</a></li>
     <li><a href="./data/open/catalog.json" download>전체 데이터 (JSON, 할인·해설·출신 정보 포함)</a></li></ul>
-    <p class="muted small">기준일 ${esc(cat.collectedAt ?? '-')}. 각 항목의 source_url 이 근거 페이지예요.</p>
+    <p class="muted small">기준일 ${esc(cat.collectedAt ?? '-')}. 각 항목의 source_url 이 근거 페이지예요. 시설 좌표(lat, lng)는 대표 위치의 대략값이라 거리는 직선거리 참고용으로만 써 주세요.</p>
   </section>`;
 }
 
@@ -426,7 +491,7 @@ export function privacy() {
   <tr><td>활동</td><td>가명 닉네임, 작성한 후기(동행 유형·별점·내용), 신고 내역</td><td>후기 서비스 제공, 동행별 추천 계산</td></tr>
   <tr><td>기관 계정 신청</td><td>기관명, 담당자 이름, 업무용 이메일, 기관 홈페이지</td><td>기관 확인과 연락</td></tr>
   </tbody></table>
-  <p>나이대·거주지·장애/보훈 여부·문화누리카드 등 '내 혜택 조건'과 찜 목록은 이용자 기기에만 저장되며 서비스가 수집하지 않습니다. 비회원 열람 시에는 개인정보를 수집하지 않습니다.</p>
+  <p>나이대·거주지·장애/보훈 여부·문화누리카드 등 '내 혜택 조건', 고른 동행, 가고싶어요·다녀왔어요 목록은 이용자 기기에만 저장되며 서비스가 수집하지 않습니다. '내 위치'를 누르면 브라우저가 묻는 위치 권한으로 현재 좌표를 받아 기기 안에서 거리 계산에만 쓰며, 좌표는 저장하거나 서버로 보내지 않습니다. 비회원 열람 시에는 개인정보를 수집하지 않습니다.</p>
   <h2>2. 보유 기간</h2><p>회원 탈퇴 시 계정, 후기, 신고 내역을 지체 없이 삭제합니다. 기관 신청 정보는 처리 완료 후 1년간 보관 뒤 삭제합니다.</p>
   <h2>3. 처리 위탁과 국외 이전</h2><p>서비스는 데이터 저장과 로그인 처리를 Supabase Inc.(미국)에 위탁하며, 데이터는 Supabase 서울 리전(대한민국)에 저장됩니다. 웹 페이지는 GitHub Pages(GitHub Inc., 미국)로 제공됩니다. 위탁 업체의 접근은 서비스 운영에 필요한 범위로 한정됩니다.</p>
   <h2>4. 제3자 제공</h2><p>개인정보를 제3자에게 제공하지 않습니다. 공개 데이터에는 개인정보가 포함되지 않습니다.</p>

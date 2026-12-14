@@ -37,12 +37,54 @@ await tick(); await tick();
 const cat = JSON.parse(readFileSync(new URL('data/catalog.json', webRoot)));
 const live = cat.items.filter((i) => !i.end_date || i.end_date >= '2026-12-14');
 
-test('홈: 히어로, 동행 5개, 선반', async () => {
+test('첫 방문: 누구랑 볼까? 동행 선택 화면', async () => {
   await go('#/');
   assert.match(text(), /오늘은\s*누구랑 볼까/);
-  assert.equal($$('.pick-card').length, 5);
-  assert.ok($$('.card').length >= 3);
+  assert.equal($$('.who-card').length, 5);
+  assert.equal($$('.card').length, 0, '동행을 고르기 전에는 홈 카드가 없어야 함');
   assert.match(text(), /체험판/);
+  $('[data-who=kids]').click(); await tick(); await tick();
+  assert.equal(JSON.parse(w.localStorage.getItem('nugu.who.v1')), 'kids');
+});
+
+test('홈: 동행·지역·탭·큰 카드·가까운 곳', async () => {
+  await go('#/');
+  assert.match($('.home-head h1').textContent, /아이와 가기 좋은 곳/);
+  assert.match($('.who-chip').textContent, /아이와/);
+  assert.ok($$('.row-scroll.big .card.big').length >= 3);
+  assert.ok($$('.row-scroll.big .card .fit').length >= 3, '큰 카드에 동행 적합도가 없음');
+  assert.match($('.loc summary').textContent, /서울/);
+  assert.ok($$('.near-list li').length >= 3);
+  assert.match($('.near-list').textContent, /약 \d/);
+  $('[data-place=인천]').click(); await tick(); await tick();
+  assert.match($('.loc summary').textContent, /인천/);
+  assert.match($('.near').textContent, /인천시청/);
+  const firstNear = $('.near-list li .muted').textContent;
+  assert.match(firstNear, /인천/);
+  for (const t of ['exhibit', 'stage', 'museum', 'art', 'festival']) {
+    await go(`#/?tab=${t}`);
+    assert.ok($('.tabs a[aria-current]').getAttribute('href').endsWith(t), t);
+  }
+  await go('#/who');
+  $('[data-who=skip]').click(); await tick(); await tick();
+  await go('#/');
+  assert.match($('.home-head h1').textContent, /누구랑\s*볼까/);
+  assert.match($('.who-chip').textContent, /누구랑\?/);
+  await go('#/who');
+  $('[data-who=parent]').click(); await tick(); await tick();
+});
+
+test('상세: 내 혜택 칩과 가고싶어요·다녀왔어요·후기', async () => {
+  const it = live.find((i) => (i.discounts ?? []).some((d) => d.type === 'senior'));
+  await go(`#/e/${it.id}`);
+  assert.equal($$('.main-actions .act').length, 3);
+  assert.ok($$('.benefit-chips .bchip').length >= 1);
+  assert.match($('.my-fit').textContent, /부모님과/);
+  $('.main-actions [data-visited]').click(); await tick(); await tick();
+  assert.equal($('.main-actions [data-visited]').getAttribute('aria-pressed'), 'true');
+  await go('#/me');
+  assert.match($('#taste').textContent, /1곳/);
+  assert.match($('#taste').textContent, /부모님과 100%/);
 });
 
 test('둘러보기: 동행별 추천 이유와 혜택가', async () => {
@@ -113,10 +155,11 @@ test('잘못된 후기는 안내 메시지', async () => {
   assert.ok($('.alert'), '오류 안내가 없음');
 });
 
-test('찜', async () => {
+test('가고싶어요', async () => {
   await go('#/explore');
   $('.card [data-save]').click(); await tick();
   await go('#/saved');
+  assert.match($('.page-title').textContent, /가고싶어요/);
   assert.equal($$('.card').length, 1);
 });
 

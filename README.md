@@ -13,14 +13,14 @@
 | `web/` | 배포되는 사이트 전체 (`index.html`, `js/`, `css/`, `data/`) |
 | `web/js/core.js` | 순수 로직: 동행 적합도, 혜택가, 필터·정렬, 날짜, 출신 권역 |
 | `web/js/store.js` | 데이터 접근: 체험판(localStorage) ↔ 실서비스(Supabase) |
-| `web/js/views.js`, `app.js` | 화면 12종과 라우터 |
+| `web/js/views.js`, `app.js` | 화면 13종(첫 화면 동행 선택 포함)과 라우터 |
 | `data/raw/` | 금요일 수집 JSON 원본 |
 | `scripts/` | 데이터 검사·빌드, 주간 반영, keep-alive, 배포 설정 주입 |
 | `supabase/01_schema.sql` | 표·뷰·권한(RLS) — 기존 표와 겹치지 않게 `nugu_` 접두사 |
 | `supabase/02_seed.sql` | 첫 데이터 (빌드 때 자동 생성) |
 | `supabase/functions/naver-auth/` | 네이버 로그인 다리 |
 | `.github/workflows/` | 배포(Pages), 금요일 반영, 화요일 깨우기 |
-| `tests/` | 로직·검사기·화면 22개, DB 권한 25개 |
+| `tests/` | 로직·검사기·화면 28개, DB 권한 25개 |
 | `docs/data-spec.md` | 수집 JSON 형식 |
 
 ## 로컬에서

@@ -7,7 +7,7 @@ const LS = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* 저장 공간 부족 등은 무시 */ } },
   del(k) { try { localStorage.removeItem(k); } catch { /* noop */ } },
 };
-const K = { profile: 'nugu.profile.v1', saved: 'nugu.saved.v1', demoUser: 'nugu.demo.user.v1', demoReviews: 'nugu.demo.reviews.v1', prefs: 'nugu.prefs.v1', visitDate: 'nugu.visit.v1' };
+const K = { profile: 'nugu.profile.v1', saved: 'nugu.saved.v1', demoUser: 'nugu.demo.user.v1', demoReviews: 'nugu.demo.reviews.v1', prefs: 'nugu.prefs.v1', visitDate: 'nugu.visit.v1', who: 'nugu.who.v1', place: 'nugu.place.v1', visited: 'nugu.visited.v1' };
 
 let sb = null;
 export async function supabase() {
@@ -54,7 +54,7 @@ export async function loadCatalog() {
   return catalogCache;
 }
 
-// ---------- 내 혜택 조건·방문일·찜 (기기에만 저장, 서버로 보내지 않음) ----------
+// ---------- 내 혜택 조건·방문일·가고싶어요 (기기에만 저장, 서버로 보내지 않음) ----------
 export const getProfile = () => ({ ...DEFAULT_PROFILE, ...LS.get(K.profile, {}) });
 export const setProfile = (p) => LS.set(K.profile, p);
 export const getVisitDate = () => LS.get(K.visitDate, null);
@@ -65,6 +65,21 @@ export function toggleSaved(id) {
   s.has(id) ? s.delete(id) : s.add(id);
   LS.set(K.saved, [...s]);
   return s.has(id);
+}
+// 누구랑 볼까(동행): 첫 화면에서 고른 값. 'skip'은 정하지 않고 둘러보기.
+export const getWho = () => LS.get(K.who, null);
+export const setWho = (w) => LS.set(K.who, w);
+// 기준 위치: { mode: 'region', region } 또는 { mode: 'here', lat, lng }. 기기 안에만 저장한다.
+export const getPlace = () => LS.get(K.place, null);
+export const setPlace = (p) => LS.set(K.place, p);
+// 다녀왔어요 기록: [{ id, date, companion }]
+export const getVisited = () => LS.get(K.visited, []);
+export function toggleVisited(id, companion, date) {
+  const list = getVisited();
+  const i = list.findIndex((v) => v.id === id);
+  if (i >= 0) list.splice(i, 1); else list.push({ id, date, companion: companion || null });
+  LS.set(K.visited, list);
+  return i < 0;
 }
 export const getPrefs = () => LS.get(K.prefs, { bigText: false });
 export const setPrefs = (p) => LS.set(K.prefs, p);
