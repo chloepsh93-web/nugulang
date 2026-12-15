@@ -6,7 +6,7 @@ export const CONFIG = {
   SUPABASE_URL: '',          // 예: https://xxxx.supabase.co
   SUPABASE_ANON_KEY: '',     // Supabase > Project Settings > API > anon public
   LOGIN_PROVIDERS: ['kakao', 'naver'], // 네이버는 supabase/functions/naver-auth 배포 후 동작
-  CONTACT_EMAIL: '',         // 개인정보 문의·제보 받을 운영자 이메일(배포 전 입력)
+  CONTACT_EMAIL: 'chloepsh93@naver.com', // 문의·제보·개인정보 연락처(끌로이 지정)
   SITE_URL: '',              // 예: https://<계정>.github.io/nugulang/  (공유 링크·OG에 사용)
   FEEDBACK_URL: '',          // 선택: 의견 받을 구글 폼 등
 };

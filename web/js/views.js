@@ -37,7 +37,7 @@ export function footer(collectedAt, source) {
   return `<footer class="foot"><div class="wrap">
     <p class="foot-brand"><b>누구랑 볼까</b> · 동행으로 찾는 수도권 문화예술</p>
     <p>전시·공연 정보와 포스터는 각 주최 기관의 공식 자료를 원본 링크로 보여 줍니다. 이미지 저작권은 각 기관에 있어요.</p>
-    <p>데이터 기준일 ${esc(collectedAt ?? '-')}${source === 'demo' ? ' · 체험판' : ''} · <a href="#/data">공개 데이터</a> · <a href="#/about">서비스 소개</a> · <a href="#/org">기관 담당자</a> · <a href="#/privacy">개인정보처리방침</a> · <a href="#/terms">이용약관</a></p>
+    <p>데이터 기준일 ${esc(collectedAt ?? '-')}${source === 'demo' ? ' · 체험판' : ''} · <a href="#/data">공개 데이터</a> · <a href="#/about">서비스 소개</a> · <a href="#/org">기관 담당자</a> · <a href="#/privacy">개인정보처리방침</a> · <a href="#/terms">이용약관</a>${CONFIG.CONTACT_EMAIL ? ` · <a href="mailto:${esc(CONFIG.CONTACT_EMAIL)}">문의</a>` : ''}</p>
   </div></footer>`;
 }
 
@@ -511,7 +511,7 @@ export function dataPage(cat) {
 }
 
 export function privacy() {
-  const contact = CONFIG.CONTACT_EMAIL ? esc(CONFIG.CONTACT_EMAIL) : '문의 창구를 준비하고 있어요';
+  const contact = CONFIG.CONTACT_EMAIL ? `<a href="mailto:${esc(CONFIG.CONTACT_EMAIL)}">${esc(CONFIG.CONTACT_EMAIL)}</a>` : '문의 창구를 준비하고 있어요';
   return `<section class="wrap narrow prose"><h1 class="page-title">개인정보처리방침</h1>
   <p>누구랑 볼까(이하 "서비스")는 개인정보 보호법에 따라 이용자의 개인정보를 보호하고, 관련 고충을 신속하게 처리하기 위해 다음과 같이 처리방침을 둡니다. 시행일: 2026년 12월.</p>
   <h2>1. 처리하는 항목과 목적</h2>
@@ -537,7 +537,8 @@ export function terms() {
   <h2>3. 후기</h2><p>후기는 직접 다녀온 경험을 적어 주세요. 광고, 욕설, 다른 사람의 개인정보, 저작권을 침해하는 내용은 예고 없이 숨기거나 삭제할 수 있습니다. 신고가 3건 이상 쌓인 후기는 검토 전까지 자동으로 숨겨집니다. 후기의 저작권은 작성자에게 있으며, 서비스 안에서 보여 주고 동행 통계를 내는 데 쓰입니다.</p>
   <h2>4. 기관 계정</h2><p>기관 계정으로 보낸 일정은 운영자 검수 후 공개됩니다. 사실과 다른 정보는 공개하지 않을 수 있습니다.</p>
   <h2>5. 이미지</h2><p>포스터와 작품 이미지는 주최 기관 원본을 링크로 보여 주며 저작권은 각 권리자에게 있습니다. 권리자가 요청하면 즉시 내립니다.</p>
-  <h2>6. 탈퇴</h2><p>회원은 언제든 '내 정보'에서 탈퇴할 수 있으며, 탈퇴 시 작성한 후기도 함께 삭제됩니다.</p></section>`;
+  <h2>6. 탈퇴</h2><p>회원은 언제든 '내 정보'에서 탈퇴할 수 있으며, 탈퇴 시 작성한 후기도 함께 삭제됩니다.</p>${CONFIG.CONTACT_EMAIL ? `
+  <h2>7. 문의</h2><p>정보 오류 제보, 이미지 삭제 요청, 그 밖의 문의는 <a href="mailto:${esc(CONFIG.CONTACT_EMAIL)}">${esc(CONFIG.CONTACT_EMAIL)}</a>로 보내 주세요.</p>` : ''}</section>`;
 }
 
 export function notFound() {
